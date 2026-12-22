@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BS – HASHAN RANASINGHE | A/L Business Studies LMS</title>
+<style>
+:root{
+  --navy:#0a2540; --navy2:#123a63; --royal:#1e5eff; --royal2:#3b82f6;
+  --bg:#f4f8ff; --card:#ffffff; --text:#1c2b3a; --muted:#5b6b7c;
+  --grad:linear-gradient(135deg,#1e5eff 0%,#0a2540 100%);
+  --grad2:linear-gradient(135deg,#3b82f6,#1e5eff);
+  --ok:#16a34a; --warn:#d97706; --bad:#dc2626; --radius:16px;
+  --shadow:0 8px 24px rgba(10,37,64,.10); --shadow2:0 4px 12px rgba(10,37,64,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+a{color:var(--royal);text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none}
+input,select,textarea{font-family:inherit;font-size:15px;width:100%;padding:12px 14px;border:1.5px solid #d5e0f0;border-radius:12px;background:#fff;color:var(--text);outline:none;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--royal);box-shadow:0 0 0 3px rgba(30,94,255,.12)}
+label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin:12px 0 5px}
+small{color:var(--muted)}
+.topbar{position:sticky;top:0;z-index:50;background:var(--grad);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 16px rgba(10,37,64,.25)}
+.topbar .logo{font-weight:800;font-size:17px;letter-spacing:.5px;display:flex;align-items:center;gap:9px}
+.logo-badge{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;border:1px solid rgba(255,255,255,.3)}
+.topbar .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 20px;border-radius:12px;font-weight:700;font-size:14px;transition:.2s;color:#fff;background:var(--grad2)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(30,94,255,.35)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.25)}
+.btn.dark{background:var(--navy)}
+.btn.ok{background:linear-gradient(135deg,#22c55e,#15803d)}
+.btn.bad{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+.btn.warn{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.btn.sm{padding:7px 13px;font-size:12.5px;border-radius:9px}
+.btn.block{width:100%;margin-top:8px}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.wrap{max-width:1120px;margin:0 auto;padding:22px 16px 90px}
+.hero{background:var(--grad);color:#fff;border-radius:22px;padding:46px 26px;text-align:center;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.07);top:-140px;right:-100px}
+.hero::after{content:'';position:absolute;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06);bottom:-90px;left:-60px}
+.hero h1{font-size:clamp(26px,5vw,44px);letter-spacing:1px;font-weight:900}
+.hero .sub{font-size:clamp(13px,2.4vw,17px);letter-spacing:4px;opacity:.9;margin-top:6px;font-weight:600}
+.hero .tag{margin-top:14px;font-size:clamp(14px,2.6vw,18px);font-style:italic;opacity:.95}
+.hero-btns{margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;position:relative;z-index:2}
+.section{margin-top:34px}
+.section h2{color:var(--navy);font-size:22px;margin-bottom:4px;display:flex;align-items:center;gap:9px}
+.section .line{width:46px;height:4px;border-radius:4px;background:var(--grad2);margin-bottom:16px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(255px,1fr))}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow2);padding:20px;transition:.25s;border:1px solid #e6eefb;animation:fadeUp .4s ease both}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card h3{color:var(--navy);font-size:16.5px;margin-bottom:6px}
+.card .price{font-size:22px;font-weight:900;color:var(--royal);margin:8px 0}
+.chip{display:inline-block;padding:4px 11px;border-radius:99px;font-size:11.5px;font-weight:700;background:#e7efff;color:var(--royal);margin:2px 3px 2px 0}
+.chip.green{background:#e5f8ec;color:var(--ok)} .chip.red{background:#fdeaea;color:var(--bad)}
+.chip.amber{background:#fdf3e3;color:var(--warn)} .chip.navy{background:#0a2540;color:#fff}
+.stat{background:var(--card);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow2);border-left:5px solid var(--royal)}
+.stat .num{font-size:28px;font-weight:900;color:var(--navy)} .stat .lbl{font-size:12.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.tab{padding:9px 16px;border-radius:11px;background:#fff;border:1.5px solid #d5e0f0;font-weight:700;font-size:13px;color:var(--muted)}
+.tab.on{background:var(--grad2);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(30,94,255,.3)}
+.navbar-bottom{position:fixed;bottom:0;left:0;right:0;z-index:60;background:#fff;display:flex;box-shadow:0 -4px 18px rgba(10,37,64,.12);border-top:1px solid #e3ecf9}
+.navbar-bottom a{flex:1;text-align:center;padding:9px 2px 8px;font-size:10.5px;font-weight:700;color:var(--muted);text-decoration:none}
+.navbar-bottom a .ic{display:block;font-size:19px;margin-bottom:2px}
+.navbar-bottom a.on{color:var(--royal)}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:99;padding:13px 22px;border-radius:12px;color:#fff;font-weight:600;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:slideDown .3s ease;max-width:92vw;text-align:center}
+.toast.ok{background:linear-gradient(135deg,#22c55e,#15803d)} .toast.err{background:linear-gradient(135deg,#ef4444,#b91c1c)} .toast.info{background:var(--grad2)}
+.modal{position:fixed;inset:0;background:rgba(10,37,64,.55);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px;animation:fadeIn .2s}
+.modal-box{background:#fff;border-radius:18px;padding:24px;width:100%;max-width:560px;max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.3);animation:fadeUp .25s}
+.modal-box h3{color:var(--navy);margin-bottom:8px}
+.table-wrap{overflow-x:auto;border-radius:14px;box-shadow:var(--shadow2);background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+th{background:var(--navy);color:#fff;padding:11px 12px;text-align:left;font-size:12px;letter-spacing:.4px;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #edf2fa;vertical-align:middle}
+tr:hover td{background:#f6faff}
+.locked{position:relative}
+.lockbox{border:2px dashed #c3d3ea;border-radius:14px;padding:22px;text-align:center;color:var(--muted);background:#f8fbff}
+.steps{display:flex;gap:6px;margin-bottom:20px}
+.steps div{flex:1;height:6px;border-radius:6px;background:#dbe7fa}
+.steps div.on{background:var(--grad2)}
+.option-card{border:2px solid #dbe7fa;border-radius:16px;padding:22px;text-align:center;cursor:pointer;transition:.2s;background:#fff}
+.option-card:hover,.option-card.on{border-color:var(--royal);background:#f0f6ff;transform:translateY(-3px)}
+.option-card .big{font-size:34px;margin-bottom:8px}
+.progress{height:8px;border-radius:8px;background:#e3ecf9;overflow:hidden}
+.progress div{height:100%;background:var(--grad2);border-radius:8px}
+.barchart{display:flex;align-items:flex-end;gap:14px;height:130px;padding:10px 4px 0}
+.barchart .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.barchart .bar div{width:100%;max-width:52px;background:var(--grad2);border-radius:8px 8px 0 0;min-height:4px}
+.barchart .bar span{font-size:11px;font-weight:700;color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:34px 10px;font-size:14px}
+.empty .big{font-size:38px;display:block;margin-bottom:8px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes slideDown{from{opacity:0;transform:translate(-50%,-16px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(max-width:640px){
+  .hero{padding:34px 16px}
+  .btn{padding:11px 15px;font-size:13.5px}
+  .wrap{padding:16px 12px 96px}
+}
+.admin-layout{display:grid;grid-template-columns:230px 1fr;gap:18px;align-items:start}
+.side{background:var(--navy);border-radius:18px;padding:14px;position:sticky;top:76px}
+.side a{display:flex;align-items:center;gap:10px;color:#c9d8ee;padding:10px 13px;border-radius:11px;font-size:13.5px;font-weight:600;margin-bottom:3px;text-decoration:none}
+.side a:hover{background:rgba(255,255,255,.08);color:#fff}
+.side a.on{background:var(--grad2);color:#fff}
+@media(max-width:820px){
+  .admin-layout{grid-template-columns:1fr}
+  .side{position:static;display:flex;overflow-x:auto;gap:5px;padding:10px}
+  .side a{white-space:nowrap;margin-bottom:0}
+}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pill{padding:7px 15px;border-radius:99px;background:#fff;border:1.5px solid #d5e0f0;font-size:12.5px;font-weight:700;color:var(--muted)}
+.pill.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.video-wrap{position:relative;padding-top:56.25%;border-radius:14px;overflow:hidden;background:#000;box-shadow:var(--shadow2)}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.file-item{display:flex;align-items:center;gap:10px;background:#f4f8ff;border:1px solid #dbe7fa;border-radius:11px;padding:9px 12px;margin-top:7px;font-size:13px}
+.file-item .x{margin-left:auto;color:var(--bad);font-weight:800;cursor:pointer;background:none;font-size:16px}
+.notif{background:#fff;border-radius:13px;padding:14px 16px;box-shadow:var(--shadow2);margin-bottom:10px;border-left:4px solid var(--royal)}
+.notif.unread{border-left-color:var(--warn);background:#fffdf5}
+.divider{height:1px;background:#e3ecf9;margin:16px 0}
+.kbd{background:#eef4ff;border:1px solid #c9d9f5;border-radius:6px;padding:1px 7px;font-size:12px;font-weight:700;color:var(--navy)}
+.warnbox{background:#fff8eb;border:1.5px solid #f3d9a4;color:#8a5a00;border-radius:12px;padding:12px 14px;font-size:13px;margin-top:12px}
+.okbox{background:#ecfdf3;border:1.5px solid #a7e8c0;color:#14532d;border-radius:12px;padding:12px 14px;font-size:13px;margin-top:12px}
+</style>
+<base target="_blank">
+</head>
+<body>
+<div id="topbar"></div>
+<main id="app"></main>
+<script>
+/* ================= BS – HASHAN RANASINGHE LMS =================
+   Single-file LMS. Data stored in browser localStorage.
+   Admin: username "admin", password "ChangeMe@2027" (change after first login). */
+'use strict';
+const DB_KEY='bs_hashan_lms_v1', SES_KEY='bs_hashan_session_v1';
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const YEARS=[2027,2028,2029], INSTITUTES=['Gurukula','Ruwana','Centrium'];
+let DB=null, SES=null, V={view:'home',tab:'all',reg:{},selPack:null,selLesson:null,selPaper:null,f:{},aTab:'dash',payFilter:'all',stuQ:'',stuF:{},pdfCat:'All',noteAud:{all:1}};
+
+/* ---------- utils ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=p=>p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>new Date().toISOString().slice(0,10);
+const nowT=()=>new Date().toLocaleString('en-GB');
+const money=n=>'LKR '+Number(n||0).toLocaleString();
+async function hash(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('bs_salt_'+t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');}
+function load(){try{DB=JSON.parse(localStorage.getItem(DB_KEY))}catch(e){DB=null}}
+function save(){try{localStorage.setItem(DB_KEY,JSON.stringify(DB))}catch(e){toast('Storage full! File too large. (Browser limit ~5MB)','err')}}
+function loadSes(){try{SES=JSON.parse(localStorage.getItem(SES_KEY))}catch(e){SES=null}}
+function saveSes(){SES?localStorage.setItem(SES_KEY,JSON.stringify(SES)):localStorage.removeItem(SES_KEY)}
+function log(a){DB.logs.unshift({t:nowT(),a});DB.logs=DB.logs.slice(0,200)}
+function toast(msg,type){const t=document.createElement('div');t.className='toast '+(type||'info');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),3400)}
+function me(){if(!SES)return null;return SES.role==='admin'?DB.admin:DB.students.find(s=>s.id===SES.id)||null}
+function student(){return SES&&SES.role==='student'?me():null}
+function fileToB64(file){return new Promise((res,rej)=>{if(file.size>4.5*1024*1024){rej(new Error('File too large (max 4.5MB)'));return}const r=new FileReader();r.onload=()=>res({name:file.name,type:file.type,data:r.result});r.onerror=rej;r.readAsDataURL(file)})}
+function statusChip(s){const m={pending:'amber',approved:'green',rejected:'red',submitted:'amber',review:'amber',marked:'green',resubmit:'red',late:'red',active:'green',inactive:'red'};return '<span class="chip '+(m[s]||'navy')+'">'+esc(s)+'</span>'}
+
+/* ---------- access control (backend-style checks) ---------- */
+function hasPack(stu,pid){return DB.payments.some(p=>p.studentId===stu.id&&p.packId===pid&&p.status==='approved')}
+function canAccess(stu,item){
+  if(!item||!stu)return false;
+  const a=item.access||{};
+  if(a.free)return true;
+  if(a.studentIds&&a.studentIds.includes(stu.id))return true;
+  if(a.packId){if(hasPack(stu,a.packId))return true;return false}
+  let ok=true;
+  if(a.years&&a.years.length&&!a.years.includes(stu.year))return false;
+  if(a.types&&a.types.length&&!a.types.includes(stu.type))return false;
+  if(stu.type==='physical'&&a.institutes&&a.institutes.length&&!a.institutes.includes(stu.institute))return false;
+  return ok;
+}
+function lockReason(stu,item){
+  const a=item.access||{};
+  if(a.packId&&!hasPack(stu,a.packId))return 'Purchase required';
+  if(a.years&&a.years.length&&!a.years.includes(stu.year))return 'Restricted to A/L '+a.years.join('/');
+  if(a.types&&a.types.length&&!a.types.includes(stu.type))return 'Restricted to '+a.types.join('/')+' class';
+  if(stu.type==='physical'&&a.institutes&&a.institutes.length&&!a.institutes.includes(stu.institute))return 'Restricted to '+a.institutes.join('/');
+  return 'Access restricted';
+}
+
+/* ---------- seed ---------- */
+async function seed(){
+  const months=MONTHS.map((m,i)=>({id:'mp'+(i+1),name:m+' Monthly Pack',month:m,price:1500,desc:m+' month full recording pack with all lessons, notes and papers.',access:{years:YEARS.slice(),types:['online','physical'],institutes:[]}}));
+  const classes=MONTHS.map((m,i)=>({id:'mc'+(i+1),month:m,lessons:[]}));
+  const lessonPacks=[
+    {id:'lp1',name:'Unit 01 – Introduction to Business',price:2500,desc:'Complete Unit 01 theory lessons, MCQs and revision.',access:{years:YEARS.slice(),types:['online','physical'],institutes:[]}},
+    {id:'lp2',name:'Unit 02 – Business Environment',price:2500,desc:'Complete Unit 02 lessons with past paper discussion.',access:{years:YEARS.slice(),types:['online','physical'],institutes:[]}},
+    {id:'lp3',name:'Unit 03 – Business Management',price:2500,desc:'Unit 03 full lessons + tute papers.',access:{years:YEARS.slice(),types:['online','physical'],institutes:[]}},
+    {id:'lp4',name:'Unit 04 – Marketing',price:2500,desc:'Unit 04 complete lessons and model answers.',access:{years:YEARS.slice(),types:['online','physical'],institutes:[]}},
+    {id:'lp5',name:'MCQ Revision Pack',price:3000,desc:'Full MCQ practice with video explanations.',access:{years:YEARS.slice(),types:['online','physical'],institutes:[]}},
+    {id:'lp6',name:'Final Revision Pack',price:3500,desc:'Complete final revision – all units, model papers, exam strategy.',access:{years:YEARS.slice(),types:['online','physical'],institutes:[]}}
+  ];
+  DB={admin:{username:'admin',pass:await hash('ChangeMe@2027'),mustChange:true,name:'Hashan Ranasinghe',email:'',phone:''},
+    students:[],packs:months,classes:classes,lessonPacks:lessonPacks,pdfs:[],payments:[],papers:[],
+    notifs:[{id:uid('n'),title:'Welcome to BS LMS! 🎓',msg:'Welcome to BS – Hashan Ranasinghe A/L Business Studies LMS. Register or log in to start learning.',aud:{all:1},date:today(),readBy:[]}],
+    settings:{bank:'Bank: Commercial Bank of Sri Lanka\nAccount Name: Hashan Ranasinghe\nAccount No: 000-XXXXXX-X\nBranch: Colombo',
+      instructions:'1. Pay the package fee to the bank account below.\n2. Upload your payment receipt (JPG/PNG/PDF).\n3. Enter the amount and reference number.\n4. Wait for admin approval (usually within 24 hours).',
+      whatsapp:'07X-XXXXXXX',email:'hashan@example.com'},
+    logs:[{t:nowT(),a:'System initialized'}]};
+  save();
+}
+
+/* ---------- router ---------- */
+function go(v,data){if(data)Object.assign(V,data);V.view=v;window.scrollTo(0,0);render()}
+function render(){
+  renderTopbar();
+  const app=$('#app');
+  const pub=['home','login','register','contact'].includes(V.view);
+  if(!pub&&!SES){V.view='home';renderTopbar()}
+  const R={home:vHome,login:vLogin,register:vRegister,contact:vContact,sDash:vSDash,sPacks:vSPacks,sClasses:vSClasses,sLessons:vSLessons,sTutes:vSTutes,sPapers:vSPapers,sPurchases:vSPurchases,sNotifs:vSNotifs,sProfile:vSProfile,sPay:vSPay,sPlay:vSPlay,
+  aDash:vADash,aStudents:vAStudents,aPayments:vAPayments,aPacks:vAPacks,aClasses:vAClasses,aLPacks:vALPacks,aPdfs:vAPdfs,aPapers:vAPapers,aNotifs:vANotifs,aSettings:vASettings,aProfile:vAProfile};
+  app.innerHTML=(R[V.view]||vHome)();
+  const after={sPay:afterSPay,sPapers:afterSPapers,aPayments:afterAPayments,aPapers:afterAPapers,aPdfs:afterAPdfs,aStudents:afterAStudents,aClasses:afterAClasses,aLPacks:afterALPacks,aNotifs:afterANotifs};
+  if(after[V.view])after[V.view]();
+  if(SES&&SES.role==='student'&&V.view.startsWith('s')&&V.view!=='sPlay')app.innerHTML+=sNav();
+  if(SES&&SES.role==='admin'&&!pub)app.innerHTML='<div class="wrap"><div class="admin-layout"><aside class="side">'+aSide()+'</aside><div>'+app.innerHTML+'</div></div></div>';
+}
+
+/* ---------- topbar ---------- */
+function renderTopbar(){
+  const tb=$('#topbar');let right='';
+  if(!SES){right='<button class="btn ghost sm" onclick="go(\'contact\')">Contact</button><button class="btn ghost sm" onclick="go(\'login\')">Student Login</button><button class="btn sm" style="background:#fff;color:var(--navy)" onclick="go(\'register\')">Register</button>'}
+  else if(SES.role==='student'){const s=me();right='<span style="font-size:12.5px;opacity:.9">'+esc(s.name)+'</span><button class="btn ghost sm" onclick="doLogout()">Logout</button>'}
+  else{right='<span style="font-size:12.5px;opacity:.9">Admin</span><button class="btn ghost sm" onclick="doLogout()">Logout</button>'}
+  tb.innerHTML='<div class="logo" style="cursor:pointer" onclick="go(\''+(SES?(SES.role==='admin'?'aDash':'sDash'):'home')+'\')"><div class="logo-badge">BS</div><div>BS – HASHAN RANASINGHE<div style="font-size:9.5px;font-weight:600;letter-spacing:3px;opacity:.75">BUSINESS STUDIES</div></div></div><div class="spacer"></div>'+right;
+}
+
+/* ---------- student bottom nav ---------- */
+function sNav(){
+  const items=[['sDash','🏠','Home'],['sPacks','📦','Packs'],['sClasses','🎬','Classes'],['sLessons','📚','Lessons'],['sTutes','📄','Tutes'],['sPapers','✍️','Papers'],['sNotifs','🔔','Alerts']];
+  const cur=V.view==='sPay'?'sPacks':V.view==='sPlay'?'sClasses':V.view;
+  return '<nav class="navbar-bottom">'+items.map(i=>'<a class="'+(cur===i[0]?'on':'')+'" onclick="go(\''+i[0]+'\')"><span class="ic">'+i[1]+'</span>'+i[2]+'</a>').join('')+'</nav>';
+}
+function aSide(){
+  const items=[['aDash','📊','Dashboard'],['aStudents','👨‍🎓','Students'],['aPayments','💳','Payments'],['aPacks','📦','Monthly Packs'],['aClasses','🎬','Monthly Classes'],['aLPacks','📚','Lesson Packs'],['aPdfs','📄','Tute PDFs'],['aPapers','✍️','Written Papers'],['aNotifs','🔔','Notifications'],['aSettings','⚙️','Settings'],['aProfile','👤','Profile']];
+  return '<div style="color:#7f95b3;font-size:11px;font-weight:800;letter-spacing:1.5px;padding:4px 13px 8px">ADMIN PANEL</div>'+items.map(i=>'<a class="'+(V.aTab===i[0]?'on':'')+'" onclick="V.aTab=\''+i[0]+'\';go(\''+i[0]+'\')"><span>'+i[1]+'</span>'+i[2]+'</a>').join('')+'<a onclick="doLogout()" style="margin-top:8px;border-top:1px solid rgba(255,255,255,.12)"><span>🚪</span>Logout</a>';
+}
+function badge(n){return n?'<span style="background:#ef4444;color:#fff;border-radius:99px;font-size:10px;padding:1px 6px;margin-left:4px">'+n+'</span>':''}
+</script><script>
+/* ---------- PUBLIC VIEWS ---------- */
+function vHome(){
+  return '<div class="wrap">'
+  +'<div class="hero"><h1>BS – HASHAN RANASINGHE</h1><div class="sub">ADVANCED LEVEL BUSINESS STUDIES</div><div class="tag">“Learn Smart. Think Business. Achieve Excellence.”</div>'
+  +'<div class="hero-btns"><button class="btn" style="background:#fff;color:var(--navy)" onclick="go(\'register\')">🎓 Student Registration</button><button class="btn ghost" onclick="go(\'login\')">🔐 Student Login</button></div></div>'
+  +'<div class="section"><h2>👨‍🏫 About the Teacher</h2><div class="line"></div><div class="card" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div style="width:86px;height:86px;border-radius:50%;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;font-weight:900;flex-shrink:0">HR</div><div style="flex:1;min-width:220px"><h3>Hashan Ranasinghe</h3><p style="color:var(--muted);font-size:14px;line-height:1.65">Experienced Business Studies teacher for Advanced Level students in Sri Lanka. Covering the full syllabus with smart notes, model papers, MCQ practice and final revision — available both online and at leading institutes.</p><div style="margin-top:8px"><span class="chip navy">A/L Business Studies</span><span class="chip">Online + Physical</span><span class="chip green">2027 • 2028 • 2029</span></div></div></div></div>'
+  +'<div class="section"><h2>📖 Available Classes</h2><div class="line"></div><div class="grid">'
+  +'<div class="card"><h3>🌐 Online Class</h3><p style="font-size:13.5px;color:var(--muted)">Join from anywhere. Live online classes + full recording library, monthly packs and lesson packs.</p><button class="btn block" onclick="V.reg={step:1,type:\'online\'};go(\'register\')">Register Online</button></div>'
+  +'<div class="card"><h3>🏫 Physical Class</h3><p style="font-size:13.5px;color:var(--muted)">Attend at '+INSTITUTES.join(', ')+'. Get access to class recordings, tute PDFs and written paper feedback.</p><button class="btn block" onclick="V.reg={step:1,type:\'physical\'};go(\'register\')">Register Physical</button></div>'
+  +'<div class="card"><h3>📦 Monthly Packs</h3><p style="font-size:13.5px;color:var(--muted)">Full month recordings + materials from '+money(1500)+' per month. Approved after payment verification.</p><button class="btn dark block" onclick="go(\'login\')">View Packs</button></div>'
+  +'<div class="card"><h3>📚 Lesson Packs</h3><p style="font-size:13.5px;color:var(--muted)">Unit-wise complete lesson packs with recordings, notes and model answers.</p><button class="btn dark block" onclick="go(\'login\')">View Lessons</button></div>'
+  +'</div></div>'
+  +'<div class="section"><h2>⭐ Why Choose Us</h2><div class="line"></div><div class="grid">'
+  +['📱 Mobile Friendly|Learn from your phone, tablet or computer','🎬 Secure Video|Watch recordings safely inside the LMS','📄 Tute PDFs|Smart notes, model papers & MCQs','✍️ Paper Marking|Submit written papers & get feedback','💳 Easy Payments|Upload receipt, admin approves access','🔔 Notifications|Stay updated with class alerts'].map(x=>{const p=x.split('|');return '<div class="card"><h3>'+p[0]+'</h3><p style="font-size:13.5px;color:var(--muted)">'+p[1]+'</p></div>'}).join('')
+  +'</div></div>'
+  +'<div class="section" id="contact"><h2>📞 Contact</h2><div class="line"></div><div class="card"><p style="font-size:14px;line-height:1.9">📱 WhatsApp: <b>'+esc(DB.settings.whatsapp)+'</b><br>📧 Email: <b>'+esc(DB.settings.email)+'</b><br>🏫 Institutes: <b>'+INSTITUTES.join(' • ')+'</b></p><div class="warnbox">⚠️ <b>Password security:</b> you can use a short (5 character) password for easy access, but longer passwords are safer. Never share your password with anyone.</div></div></div>'
+  +'<p style="text-align:center;color:var(--muted);font-size:12px;margin-top:26px">© '+new Date().getFullYear()+' BS – Hashan Ranasinghe • A/L Business Studies LMS</p></div>';
+}
+function vContact(){return vHome()}
+
+/* ---------- AUTH ---------- */
+function vLogin(){
+  return '<div class="wrap" style="max-width:480px"><div class="card" style="padding:28px"><h2 style="color:var(--navy)">🔐 Login</h2><p style="font-size:13px;color:var(--muted);margin-bottom:6px">Welcome back! Log in to your account.</p>'
+  +'<div class="tabs" style="margin-top:14px"><button class="tab '+(V.lrole!=='admin'?'on':'')+'" onclick="V.lrole=\'student\';render()">🎓 Student</button><button class="tab '+(V.lrole==='admin'?'on':'')+'" onclick="V.lrole=\'admin\';render()">🛡️ Admin</button></div>'
+  +(V.lrole==='admin'
+    ?'<label>Admin Username</label><input id="lu" placeholder="admin"><label>Password</label><input id="lp" type="password" placeholder="••••••••"><button class="btn block" onclick="doLogin()">Admin Login</button>'
+    :'<label>WhatsApp / Registered Phone</label><input id="lu" placeholder="07X-XXXXXXX"><label>Password</label><input id="lp" type="password" placeholder="•••••"><button class="btn block" onclick="doLogin()">Login</button><p style="font-size:13px;margin-top:12px">New student? <a href="#" onclick="go(\'register\');return false">Register here</a></p>')
+  +'<div id="lerr" style="color:var(--bad);font-size:13px;margin-top:10px;font-weight:600"></div></div>'
+  +'<p style="text-align:center;font-size:12px;color:var(--muted);margin-top:14px">One account works on all your devices 📱💻</p></div>';
+}
+function rateLimit(key){
+  const r=JSON.parse(localStorage.getItem('bs_rl_'+key)||'{"n":0,"until":0}');
+  if(Date.now()<r.until)return Math.ceil((r.until-Date.now())/60000)+' min';
+  return null;
+}
+function rateFail(key){const r=JSON.parse(localStorage.getItem('bs_rl_'+key)||'{"n":0,"until":0}');r.n++;if(r.n>=5){r.until=Date.now()+5*60000;r.n=0}localStorage.setItem('bs_rl_'+key,JSON.stringify(r))}
+async function doLogin(){
+  const u=($('#lu').value||'').trim(),p=$('#lp').value||'';
+  const err=m=>{$('#lerr').textContent=m};
+  if(!u||!p)return err('Please enter username and password.');
+  if(V.lrole==='admin'){
+    const rl=rateLimit('admin');if(rl)return err('Too many attempts. Try again in '+rl+'.');
+    if(u.toLowerCase()===DB.admin.username.toLowerCase()&&await hash(p)===DB.admin.pass){SES={role:'admin'};saveSes();log('Admin logged in');save();V.aTab='aDash';go('aDash');toast('Welcome back, Admin!','ok')}
+    else{rateFail('admin');err('Invalid admin credentials.')}
+  }else{
+    const rl=rateLimit(u);if(rl)return err('Too many attempts. Try again in '+rl+'.');
+    const s=DB.students.find(x=>x.whatsapp.replace(/\D/g,'')===u.replace(/\D/g,''));
+    if(!s)return err('No account found for this number.');
+    if(s.status!=='active')return err('Your account is deactivated. Contact the teacher.');
+    if(await hash(p)===s.pass){SES={role:'student',id:s.id};saveSes();log('Student logged in: '+s.name);save();go('sDash');toast('Welcome, '+s.name.split(' ')[0]+'!','ok')}
+    else{rateFail(u);err('Incorrect password.')}
+  }
+}
+function doLogout(){log((SES.role==='admin'?'Admin':'Student')+' logged out');save();SES=null;saveSes();go('home');toast('Logged out. See you soon!','info')}
+
+/* ---------- REGISTRATION ---------- */
+function vRegister(){
+  const r=V.reg;if(!r.step)r.step=1;
+  let body='';
+  if(r.step===1){body='<h2 style="color:var(--navy)">🎓 Student Registration</h2><p style="font-size:13px;color:var(--muted)">Step 1 of '+(r.type?'4':'?')+' — Choose your class type</p><div class="steps"><div class="on"></div><div></div><div></div><div></div></div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'
+    +'<div class="option-card" onclick="V.reg={step:2,type:\'online\'};render()"><div class="big">🌐</div><h3>ONLINE CLASS</h3><small>Study from anywhere — live classes + recordings</small></div>'
+    +'<div class="option-card" onclick="V.reg={step:2,type:\'physical\'};render()"><div class="big">🏫</div><h3>PHYSICAL CLASS</h3><small>Attend at '+INSTITUTES.join(' / ')+'</small></div></div>'}
+  else if(r.step===2){body='<h2 style="color:var(--navy)">🗓️ Select A/L Year</h2><p style="font-size:13px;color:var(--muted)">Step 2 — Your Advanced Level year</p><div class="steps"><div class="on"></div><div class="on"></div><div></div><div></div></div><div style="display:flex;gap:12px;flex-wrap:wrap">'
+    +YEARS.map(y=>'<div class="option-card" style="flex:1;min-width:130px" onclick="V.reg.year='+y+';V.reg.step='+(r.type==='physical'?3:4)+';render()"><div class="big">🎓</div><h3>'+y+'</h3><small>A/L '+y+'</small></div>').join('')+'</div><button class="btn ghost sm block" style="background:#eef4ff;color:var(--navy)" onclick="V.reg.step=1;render()">← Back</button>'}
+  else if(r.step===3){body='<h2 style="color:var(--navy)">🏫 Select Institute</h2><p style="font-size:13px;color:var(--muted)">Step 3 — Physical class location</p><div class="steps"><div class="on"></div><div class="on"></div><div class="on"></div><div></div></div><div style="display:flex;gap:12px;flex-wrap:wrap">'
+    +INSTITUTES.map(i=>'<div class="option-card" style="flex:1;min-width:130px" onclick="V.reg.institute=\''+i+'\';V.reg.step=4;render()"><div class="big">🏫</div><h3>'+i+'</h3></div>').join('')+'</div><button class="btn ghost sm block" style="background:#eef4ff;color:var(--navy)" onclick="V.reg.step=2;render()">← Back</button>'}
+  else{
+    const ph=r.type==='physical';
+    body='<h2 style="color:var(--navy)">📝 Registration Form</h2><p style="font-size:13px;color:var(--muted)">Final step — '+(ph?'Physical':'Online')+' class • A/L '+(r.year||'')+(ph?' • '+r.institute:'')+'</p><div class="steps"><div class="on"></div><div class="on"></div><div class="on"></div><div class="on"></div></div>'
+    +'<label>Student Full Name *</label><input id="r_name" placeholder="e.g. Kasun Perera">'
+    +(ph?'':'<label>Parent / Guardian Full Name *</label><input id="r_parent" placeholder="e.g. Sunil Perera"><label>Home Address *</label><input id="r_addr" placeholder="Your home address">')
+    +'<label>WhatsApp Number *</label><input id="r_wa" placeholder="07X-XXXXXXX">'
+    +(ph?'':'<label>Second Telephone Number *</label><input id="r_t2" placeholder="Alternative number">')
+    +'<label>Password * (min 5 characters)</label><input id="r_p1" type="password" placeholder="•••••"><label>Confirm Password *</label><input id="r_p2" type="password" placeholder="•••••">'
+    +'<div class="warnbox">🔒 Your password is stored securely (hashed). Short passwords are easier to guess — use a longer one if you can.</div>'
+    +'<div id="rerr" style="color:var(--bad);font-size:13px;margin-top:10px;font-weight:600"></div>'
+    +'<button class="btn block" onclick="doRegister()">✅ Register</button><button class="btn ghost sm block" style="background:#eef4ff;color:var(--navy)" onclick="V.reg.step='+(ph?3:2)+';render()">← Back</button>';
+  }
+  return '<div class="wrap" style="max-width:620px"><div class="card" style="padding:26px">'+body+'</div></div>';
+}
+async function doRegister(){
+  const g=id=>($('#'+id)?$('#'+id).value.trim():''),r=V.reg;
+  const name=g('r_name'),wa=g('r_wa'),p1=$('#r_p1').value,p2=$('#r_p2').value;
+  const err=m=>{$('#rerr').textContent=m};
+  if(!name)return err('Please enter your full name.');
+  if(!wa||wa.replace(/\D/g,'').length<9)return err('Enter a valid WhatsApp number.');
+  if(DB.students.some(s=>s.whatsapp.replace(/\D/g,'')===wa.replace(/\D/g,'')))return err('This WhatsApp number is already registered. Please login.');
+  if(p1.length<5)return err('Password must be at least 5 characters.');
+  if(p1!==p2)return err('Passwords do not match.');
+  if(r.type==='online'){if(!g('r_parent')||!g('r_addr')||!g('r_t2'))return err('Please fill all required fields.')}
+  const count=DB.students.filter(s=>s.year===r.year).length+1;
+  const stu={id:'BS-'+r.year+'-'+String(count).padStart(4,'0'),name,parent:r.type==='online'?g('r_parent'):'',address:r.type==='online'?g('r_addr'):'',whatsapp:wa,phone2:r.type==='online'?g('r_t2'):'',year:r.year,type:r.type,institute:r.institute||'',pass:await hash(p1),status:'active',joined:today()};
+  DB.students.push(stu);save();
+  pushNotif('Registration Successful 🎉','Welcome '+name+'! Your Student ID is '+stu.id+'. You can now log in and explore your dashboard.',audFor(stu),stu.id);
+  log('New '+r.type+' student registered: '+name+' ('+stu.id+')');save();
+  V.reg={step:5,done:stu};render();
+  setTimeout(()=>{if(V.view==='register'&&V.reg.step===5){V.lrole='student';go('login')}},9000);
+}
+function vRegisterDone(stu){
+  return '<div class="wrap" style="max-width:520px"><div class="card" style="padding:30px;text-align:center"><div style="font-size:56px">🎉</div><h2 style="color:var(--ok)">Registration Successful!</h2><p style="font-size:14px;margin-top:8px">Welcome, <b>'+esc(stu.name)+'</b>!</p><div class="okbox" style="text-align:left">🆔 <b>Your Student ID:</b> <span class="kbd">'+esc(stu.id)+'</span><br>📚 Class: <b>'+(stu.type==='online'?'Online':'Physical – '+esc(stu.institute))+'</b> • A/L <b>'+stu.year+'</b><br>🔑 Log in with your WhatsApp number and password.</div><button class="btn block" onclick="V.lrole=\'student\';go(\'login\')">Go to Login</button></div></div>';
+}
+</script><script>
+/* ---------- NOTIFICATIONS ---------- */
+function audFor(stu){return {all:0,online:stu.type==='online'?1:0,physical:stu.type==='physical'?1:0,years:[stu.year],ids:[stu.id]}}
+function audMatch(stu,aud){if(!aud)return false;if(aud.all)return true;if(aud.online&&stu.type==='online')return true;if(aud.physical&&stu.type==='physical')return true;if(aud.years&&aud.years.includes(stu.year))return true;if(aud.ids&&aud.ids.includes(stu.id))return true;return false}
+function pushNotif(title,msg,aud,forStudentId){
+  DB.notifs.unshift({id:uid('n'),title,msg,aud:aud||{all:1},date:today(),readBy:[],sid:forStudentId||null});
+  DB.notifs=DB.notifs.slice(0,150);
+}
+function myNotifs(stu){return DB.notifs.filter(n=>n.sid?n.sid===stu.id:audMatch(stu,n.aud))}
+function unreadCount(stu){return myNotifs(stu).filter(n=>!n.readBy.includes(stu.id)).length}
+function accessChips(a){
+  if(!a)return '';
+  if(a.free)return '<span class="chip green">FREE</span>';
+  let h='';
+  if(a.packId){const p=DB.packs.find(x=>x.id===a.packId)||DB.lessonPacks.find(x=>x.id===a.packId);h+='<span class="chip amber">🔒 '+(p?esc(p.name):'Purchase')+'</span>'}
+  if(a.years&&a.years.length)h+='<span class="chip">'+a.years.join(' • ')+'</span>';
+  if(a.types&&a.types.length)h+='<span class="chip">'+a.types.map(t=>t==='online'?'Online':'Physical').join(' • ')+'</span>';
+  if(a.institutes&&a.institutes.length)h+='<span class="chip">'+a.institutes.join(' • ')+'</span>';
+  if(a.studentIds&&a.studentIds.length)h+='<span class="chip navy">Selected students</span>';
+  return h;
+}
+
+/* ---------- STUDENT VIEWS ---------- */
+function vSDash(){
+  const s=student();if(!s)return '';
+  const buys=DB.payments.filter(p=>p.studentId===s.id&&p.status==='approved');
+  const pend=DB.payments.filter(p=>p.studentId===s.id&&p.status==='pending');
+  const notifs=myNotifs(s).slice(0,4);
+  return '<div class="wrap">'
+  +'<div class="hero" style="text-align:left;padding:28px 24px"><h1 style="font-size:clamp(20px,4vw,30px)">Hello, '+esc(s.name.split(' ')[0])+'! 👋</h1><div class="tag" style="margin-top:6px;text-align:left">සාදරයෙන් පිළිගනිමු! Keep learning, keep growing. 📈</div>'
+  +'<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><span class="chip" style="background:rgba(255,255,255,.15);color:#fff">🆔 '+esc(s.id)+'</span><span class="chip" style="background:rgba(255,255,255,.15);color:#fff">🎓 A/L '+s.year+'</span><span class="chip" style="background:rgba(255,255,255,.15);color:#fff">'+(s.type==='online'?'🌐 Online Class':'🏫 Physical – '+esc(s.institute))+'</span></div></div>'
+  +'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:16px">'
+  +'<div class="stat"><div class="num">'+buys.length+'</div><div class="lbl">Purchased</div></div>'
+  +'<div class="stat"><div class="num">'+pend.length+'</div><div class="lbl">Pending Payments</div></div>'
+  +'<div class="stat"><div class="num">'+DB.pdfs.filter(p=>canAccess(s,p)).length+'</div><div class="lbl">PDF Resources</div></div>'
+  +'<div class="stat"><div class="num">'+unreadCount(s)+'</div><div class="lbl">Unread Alerts</div></div></div>'
+  +'<div class="section"><h2>📌 Quick Access</h2><div class="line"></div><div class="grid">'
+  +[['sPacks','📦','Monthly & Lesson Packs','Buy packages and watch recordings'],['sClasses','🎬','Monthly Classes','This month\'s recorded lessons'],['sTutes','📄','Tute PDFs','Notes, model papers & MCQs'],['sPapers','✍️','Written Papers','Submit answers for marking'],['sPurchases','💳','My Payments','Track payment status'],['sProfile','👤','My Profile','View & manage your account']].map(q=>'<div class="card" style="cursor:pointer" onclick="go(\''+q[0]+'\')"><h3>'+q[1]+' '+q[2]+'</h3><p style="font-size:13px;color:var(--muted)">'+q[3]+'</p></div>').join('')
+  +'</div></div>'
+  +'<div class="section"><h2>🔔 Latest Notifications</h2><div class="line"></div>'+(notifs.length?notifs.map(n=>notifHtml(n,s)).join(''):'<div class="empty">No notifications yet</div>')
+  +'<button class="btn ghost sm" style="background:#eef4ff;color:var(--navy)" onclick="go(\'sNotifs\')">View all →</button></div></div>';
+}
+function notifHtml(n,s){
+  const un=s&&!n.readBy.includes(s.id);
+  return '<div class="notif '+(un?'unread':'')+'"><b style="color:var(--navy)">'+esc(n.title)+'</b> '+(un?'<span class="chip amber">NEW</span>':'')+'<div style="font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.6">'+esc(n.msg)+'</div><small>📅 '+esc(n.date)+'</small></div>';
+}
+
+function packCard(p,s,isLesson){
+  const owned=hasPack(s,p.id);
+  const pend=DB.payments.some(x=>x.studentId===s.id&&x.packId===p.id&&x.status==='pending');
+  const rej=DB.payments.filter(x=>x.studentId===s.id&&x.packId===p.id&&x.status==='rejected').pop();
+  return '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><h3>'+esc(p.name)+'</h3>'+(owned?'<span class="chip green">✓ Owned</span>':pend?'<span class="chip amber">⏳ Pending</span>':'')+'</div>'
+  +'<p style="font-size:13px;color:var(--muted);min-height:36px">'+esc(p.desc||'')+'</p><div>'+accessChips(p.access)+'</div>'
+  +(isLesson&&p.items?'<div style="margin-top:6px"><small>🎬 '+p.items.length+' recordings • 📄 materials included</small></div>':'')
+  +'<div class="price">'+money(p.price)+'</div>'
+  +(owned?'<button class="btn ok block" onclick="go(\''+(isLesson?'sLPView':'sClasses')+'\',{selPack:\''+p.id+'\'})">'+(isLesson?'📖 Open Pack':'🎬 Watch Recordings')+'</button>'
+    :pend?'<button class="btn block" disabled>⏳ Awaiting Approval</button>'
+    :'<button class="btn block" onclick="go(\'sPay\',{selPack:\''+p.id+'\'})">🛒 Buy Now</button>')
+  +(rej&&rej.reason?'<div class="warnbox" style="margin-top:8px">❌ Previous payment rejected: '+esc(rej.reason)+'</div>':'')
+  +'</div>';
+}
+function vSPacks(){
+  const s=student();if(!s)return '';
+  const t=V.tab==='lesson';
+  const list=t?DB.lessonPacks:DB.packs;
+  return '<div class="wrap"><h2 style="color:var(--navy)">'+(t?'📚 Lesson Packs':'📦 Monthly Packs')+'</h2><div class="line"></div>'
+  +'<div class="tabs"><button class="tab '+(t?'':'on')+'" onclick="V.tab=\'all\';render()">📦 Monthly Packs</button><button class="tab '+(t?'on':'')+'" onclick="V.tab=\'lesson\';render()">📚 Lesson Packs</button></div>'
+  +'<div class="grid">'+list.map(p=>packCard(p,s,t)).join('')+'</div></div>';
+}
+function vSPay(){
+  const s=student();if(!s)return '';
+  const p=(DB.packs.find(x=>x.id===V.selPack)||DB.lessonPacks.find(x=>x.id===V.selPack));
+  if(!p)return vSPacks();
+  const pend=DB.payments.find(x=>x.studentId===s.id&&x.packId===p.id&&x.status==='pending');
+  const rej=DB.payments.filter(x=>x.studentId===s.id&&x.packId===p.id&&x.status==='rejected').pop();
+  return '<div class="wrap" style="max-width:620px"><button class="btn ghost sm" style="background:#eef4ff;color:var(--navy)" onclick="go(\'sPacks\')">← Back</button>'
+  +'<div class="card" style="margin-top:12px;padding:26px"><h2 style="color:var(--navy)">💳 Buy: '+esc(p.name)+'</h2><div class="price">'+money(p.price)+'</div>'
+  +(pend?'<div class="okbox">⏳ Your payment is <b>Pending</b> admin approval. You will be notified once approved.</div>'
+  :'<div class="section" style="margin-top:10px"><h3 style="color:var(--navy);font-size:15px">📋 Payment Instructions</h3><p style="font-size:13.5px;white-space:pre-line;line-height:1.7;color:var(--text)">'+esc(DB.settings.instructions)+'</p></div>'
+  +'<div class="section" style="margin-top:6px"><h3 style="color:var(--navy);font-size:15px">🏦 Payment Details</h3><div class="okbox" style="white-space:pre-line;line-height:1.8">'+esc(DB.settings.bank)+'</div></div>'
+  +(rej&&rej.reason?'<div class="warnbox">❌ Previous payment rejected: '+esc(rej.reason)+' — please submit again.</div>':'')
+  +'<label>Amount Paid (LKR) *</label><input id="pay_amt" type="number" value="'+p.price+'">'
+  +'<label>Payment Reference (slip no / transaction ref) *</label><input id="pay_ref" placeholder="e.g. TXN123456">'
+  +'<label>Upload Payment Receipt * (JPG / PNG / PDF)</label><input id="pay_rc" type="file" accept="image/jpeg,image/png,image/jpg,application/pdf">'
+  +'<div id="pay_prev" style="margin-top:8px"></div>'
+  +'<button class="btn block" onclick="submitPay()">📤 Submit Payment for Approval</button>')
+  +'</div></div>';
+}
+function afterSPay(){
+  const inp=$('#pay_rc');
+  if(inp)inp.addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{const b=await fileToB64(f);V.f.rc=b;$('#pay_prev').innerHTML='<div class="file-item">📎 '+esc(f.name)+' ('+Math.round(f.size/1024)+' KB) <button class="x" onclick="V.f.rc=null;document.getElementById(\'pay_prev\').innerHTML=\'\';document.getElementById(\'pay_rc\').value=\'\'">×</button></div>'}catch(err){toast(err.message,'err');inp.value=''}
+  });
+}
+async function submitPay(){
+  const s=student(),p=(DB.packs.find(x=>x.id===V.selPack)||DB.lessonPacks.find(x=>x.id===V.selPack));
+  const amt=parseFloat($('#pay_amt').value),ref=$('#pay_ref').value.trim();
+  if(!amt||amt<=0)return toast('Enter the paid amount','err');
+  if(!ref)return toast('Enter payment reference','err');
+  if(!V.f.rc)return toast('Upload your payment receipt','err');
+  DB.payments.unshift({id:uid('pay'),studentId:s.id,packId:p.id,packName:p.name,amount:amt,ref,receipt:V.f.rc,status:'pending',reason:'',date:today()});
+  pushNotif('Payment Submitted 💳','Your payment of '+money(amt)+' for "'+p.name+'" is pending approval.',audFor(s),s.id);
+  log('Payment submitted: '+s.name+' → '+p.name);save();V.f={};
+  toast('Payment submitted! Awaiting approval.','ok');go('sPurchases');
+}
+
+function vSClasses(){
+  const s=student();if(!s)return '';
+  const mon=V.selMonth||(V.selPack?DB.packs.find(x=>x.id===V.selPack).month:null)||MONTHS[new Date().getMonth()];
+  const mc=DB.classes.find(c=>c.month===mon);
+  return '<div class="wrap"><h2 style="color:var(--navy)">🎬 Monthly Classes</h2><div class="line"></div>'
+  +'<div class="pill-row">'+MONTHS.map(m=>'<button class="pill '+(m===mon?'on':'')+'" onclick="go(\'sClasses\',{selMonth:\''+m+'\'})">'+m+'</button>').join('')+'</div>'
+  +(mc&&mc.lessons.length?mc.lessons.map((l,i)=>lessonCard(l,i,mc,s)).join(''):'<div class="empty"><span class="big">🎬</span>No recordings uploaded for '+mon+' yet.<br><small>Recordings will appear here after class.</small></div>')
+  +'</div>';
+}
+function lessonCard(l,i,mc,s){
+  const open=canAccess(s,l);
+  return '<div class="card" style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><h3>Lesson '+(i+1)+': '+esc(l.title)+'</h3><small>📅 '+esc(l.date||'')+(l.desc?' • '+esc(l.desc):'')+'</small></div>'+accessChips(l.access)+'</div>'
+  +(open
+    ?(l.video?'<div class="video-wrap" style="margin-top:12px"><iframe src="'+esc(l.video)+'" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>':'<div class="lockbox" style="margin-top:12px">🎥 Video will be available soon</div>')
+    :'<div class="lockbox locked" style="margin-top:12px">🔒 '+lockReason(s,l)+(l.access&&l.access.packId?'<br><button class="btn sm" style="margin-top:10px" onclick="go(\'sPay\',{selPack:\''+l.access.packId+'\'})">Unlock — Buy Pack</button>':'')+'</div>')
+  +(open&&l.notes&&l.notes.length?'<div style="margin-top:10px">'+l.notes.map(n=>'<a class="chip" style="cursor:pointer" onclick="viewPdf(\''+n.id+'\')">📄 '+esc(n.name)+'</a>').join('')+'</div>':'')
+  +'</div>';
+}
+
+function vSLessons(){
+  const s=student();if(!s)return '';
+  return '<div class="wrap"><h2 style="color:var(--navy)">📚 Lesson Packs</h2><div class="line"></div><div class="grid">'+DB.lessonPacks.map(p=>packCard(p,s,true)).join('')+'</div></div>';
+}
+function vSLPView(){
+  const s=student();if(!s)return '';
+  const p=DB.lessonPacks.find(x=>x.id===V.selPack);
+  if(!p)return vSLessons();
+  const open=hasPack(s,p.id);
+  if(!open)return '<div class="wrap"><div class="lockbox">🔒 Purchase this pack to access its content.<br><button class="btn sm" style="margin-top:10px" onclick="go(\'sPay\',{selPack:\''+p.id+'\'})">Buy — '+money(p.price)+'</button></div></div>';
+  return '<div class="wrap"><button class="btn ghost sm" style="background:#eef4ff;color:var(--navy)" onclick="go(\'sPacks\')">← Back</button>'
+  +'<div class="section"><h2 style="color:var(--navy)">📖 '+esc(p.name)+'</h2><div class="line"></div>'
+  +((p.items&&p.items.length)?p.items.map((it,i)=>'<div class="card" style="margin-bottom:14px"><h3>'+(i+1)+'. '+esc(it.title)+'</h3>'
+    +(it.video?'<div class="video-wrap" style="margin-top:10px"><iframe src="'+esc(it.video)+'" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>':'<div class="lockbox" style="margin:10px 0">🎥 Video coming soon</div>')
+    +(it.pdf?'<a class="chip" style="cursor:pointer" onclick="viewPdf(\''+it.pdf.id+'\')">📄 '+esc(it.pdf.name)+'</a>':'')
+    +'</div>').join(''):'<div class="empty">Content will be added soon</div>')+'</div></div>';
+}
+
+const PDF_CATS=['All','Smart Notes','Short Notes','Lesson Notes','Lesson Papers','Model Papers','MCQ Papers','Revision Notes','Answer Sheets','Additional Resources'];
+function vSTutes(){
+  const s=student();if(!s)return '';
+  const cat=V.pdfCat||'All';
+  let list=DB.pdfs.filter(p=>cat==='All'||p.cat===cat);
+  return '<div class="wrap"><h2 style="color:var(--navy)">📄 Tute PDFs</h2><div class="line"></div>'
+  +'<input placeholder="🔍 Search documents..." value="'+esc(V.pdfQ||'')+'" oninput="V.pdfQ=this.value;render()" style="margin-bottom:12px">'
+  +'<div class="pill-row">'+PDF_CATS.map(c=>'<button class="pill '+(c===cat?'on':'')+'" onclick="V.pdfCat=\''+c+'\';render()">'+c+'</button>').join('')+'</div>'
+  +(list.length?'<div class="grid">'+list.filter(p=>!V.pdfQ||p.name.toLowerCase().includes(V.pdfQ.toLowerCase())).map(p=>{
+    const open=canAccess(s,p);
+    return '<div class="card"><h3>📄 '+esc(p.name)+'</h3><div>'+accessChips(p.access)+'</div><small style="display:block;margin-top:4px">'+esc(p.cat)+' • A/L '+p.year+'</small>'
+    +(open?'<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" onclick="viewPdf(\''+p.id+'\')">👁 Open</button>'+(p.download?'<a class="btn sm ok" href="'+p.file.data+'" download="'+esc(p.file.name)+'">⬇ Download</a>':'')+'</div>'
+      :'<div class="lockbox" style="margin-top:10px;padding:12px">🔒 '+lockReason(s,p)+'</div>')+'</div>';
+  }).join('')+'</div>':'<div class="empty"><span class="big">📄</span>No PDFs in this category yet.</div>')+'</div>';
+}
+function viewPdf(id){
+  const p=DB.pdfs.find(x=>x.id===id);const s=student();
+  if(!p)return toast('File not found','err');
+  if(s&&!canAccess(s,p))return toast('Access denied: '+lockReason(s,p),'err');
+  openModal('<h3>📄 '+esc(p.name)+'</h3><small>'+esc(p.cat)+' • A/L '+p.year+'</small><div style="margin-top:12px;height:70vh;border:1px solid #dbe7fa;border-radius:12px;overflow:hidden">'+(p.file.type==='application/pdf'
+    ?'<iframe src="'+p.file.data+'" style="width:100%;height:100%;border:0"></iframe>'
+    :'<div style="display:flex;align-items:center;justify-content:center;height:100%;background:#f4f8ff"><img src="'+p.file.data+'" style="max-width:100%;max-height:100%"></div>')+'</div>'
+    +(p.download?'<a class="btn ok sm block" href="'+p.file.data+'" download="'+esc(p.file.name)+'">⬇ Download</a>':''));
+}
+function openModal(html){const m=document.createElement('div');m.className='modal';m.id='modal';m.innerHTML='<div class="modal-box">'+html+'<button class="btn ghost sm block" style="background:#eef4ff;color:var(--navy);margin-top:14px" onclick="closeModal()">Close</button></div>';m.addEventListener('click',e=>{if(e.target===m)closeModal()});document.body.appendChild(m)}
+function closeModal(){const m=$('#modal');if(m)m.remove()}
+</script><script>
+/* ---------- override register: success screen ---------- */
+function vRegister(){ if(V.reg&&V.reg.step===5&&V.reg.done)return vRegisterDone(V.reg.done);
+  const r=V.reg;if(!r.step)r.step=1;
+  let body='';
+  if(r.step===1){body='<h2 style="color:var(--navy)">🎓 Student Registration</h2><p style="font-size:13px;color:var(--muted)">Step 1 — Choose your class type</p><div class="steps"><div class="on"></div><div></div><div></div><div></div></div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">'
+    +'<div class="option-card" onclick="V.reg={step:2,type:\'online\'};render()"><div class="big">🌐</div><h3>ONLINE CLASS</h3><small>Study from anywhere — live classes + recordings</small></div>'
+    +'<div class="option-card" onclick="V.reg={step:2,type:\'physical\'};render()"><div class="big">🏫</div><h3>PHYSICAL CLASS</h3><small>Attend at '+INSTITUTES.join(' / ')+'</small></div></div>'}
+  else if(r.step===2){body='<h2 style="color:var(--navy)">🗓️ Select A/L Year</h2><p style="font-size:13px;color:var(--muted)">Step 2 — Your Advanced Level year</p><div class="steps"><div class="on"></div><div class="on"></div><div></div><div></div></div><div style="display:flex;gap:12px;flex-wrap:wrap">'
+    +YEARS.map(y=>'<div class="option-card" style="flex:1;min-width:130px" onclick="V.reg.year='+y+';V.reg.step='+(r.type==='physical'?3:4)+';render()"><div class="big">🎓</div><h3>'+y+'</h3><small>A/L '+y+'</small></div>').join('')+'</div><button class="btn ghost sm block" style="background:#eef4ff;color:var(--navy)" onclick="V.reg.step=1;render()">← Back</button>'}
+  else if(r.step===3){body='<h2 style="color:var(--navy)">🏫 Select Institute</h2><p style="font-size:13px;color:var(--muted)">Step 3 — Physical class location</p><div class="steps"><div class="on"></div><div class="on"></div><div class="on"></div><div></div></div><div style="display:flex;gap:12px;flex-wrap:wrap">'
+    +INSTITUTES.map(i=>'<div class="option-card" style="flex:1;min-width:130px" onclick="V.reg.institute=\''+i+'\';V.reg.step=4;render()"><div class="big">🏫</div><h3>'+i+'</h3></div>').join('')+'</div><button class="btn ghost sm block" style="background:#eef4ff;color:var(--navy)" onclick="V.reg.step=2;render()">← Back</button>'}
+  else{
+    const ph=r.type==='physical';
+    body='<h2 style="color:var(--navy)">📝 Registration Form</h2><p style="font-size:13px;color:var(--muted)">Final step — '+(ph?'Physical':'Online')+' class • A/L '+(r.year||'')+(ph?' • '+r.institute:'')+'</p><div class="steps"><div class="on"></div><div class="on"></div><div class="on"></div><div class="on"></div></div>'
+    +'<label>Student Full Name *</label><input id="r_name" placeholder="e.g. Kasun Perera">'
+    +(ph?'':'<label>Parent / Guardian Full Name *</label><input id="r_parent" placeholder="e.g. Sunil Perera"><label>Home Address *</label><input id="r_addr" placeholder="Your home address">')
+    +'<label>WhatsApp Number *</label><input id="r_wa" placeholder="07X-XXXXXXX">'
+    +(ph?'':'<label>Second Telephone Number *</label><input id="r_t2" placeholder="Alternative number">')
+    +'<label>Password * (min 5 characters)</label><input id="r_p1" type="password" placeholder="•••••"><label>Confirm Password *</label><input id="r_p2" type="password" placeholder="•••••">'
+    +'<div class="warnbox">🔒 Your password is stored securely (hashed). Short passwords are easier to guess — use a longer one if you can.</div>'
+    +'<div id="rerr" style="color:var(--bad);font-size:13px;margin-top:10px;font-weight:600"></div>'
+    +'<button class="btn block" onclick="doRegister()">✅ Register</button><button class="btn ghost sm block" style="background:#eef4ff;color:var(--navy)" onclick="V.reg.step='+(ph?3:2)+';render()">← Back</button>';
+  }
+  return '<div class="wrap" style="max-width:620px"><div class="card" style="padding:26px">'+body+'</div></div>';
+}
+
+/* ---------- WRITTEN PAPERS (student) ---------- */
+function vSPapers(){
+  const s=student();if(!s)return '';
+  const mine=DB.papers.filter(p=>p.studentId===s.id);
+  return '<div class="wrap"><h2 style="color:var(--navy)">✍️ Written Papers</h2><div class="line"></div>'
+  +'<div class="card" style="margin-bottom:18px"><h3>📤 Submit New Paper</h3>'
+  +'<label>Paper Title *</label><input id="wp_title" placeholder="e.g. Unit 02 – Business Environment Paper 1">'
+  +'<label>Related Lesson / Note (optional)</label><input id="wp_note" placeholder="e.g. February Week 2 class">'
+  +'<label>Upload Photos / PDF * (JPG, PNG, PDF — multiple allowed)</label><input id="wp_files" type="file" multiple accept="image/jpeg,image/jpg,image/png,application/pdf">'
+  +'<div id="wp_prev" style="margin-top:8px"></div>'
+  +'<button class="btn block" onclick="submitPaper()">📨 Submit for Marking</button></div>'
+  +(mine.length?'<h3 style="color:var(--navy);margin-bottom:10px">📁 My Submissions</h3>'+mine.map(p=>
+    '<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><b>'+esc(p.title)+'</b>'+statusChip(p.status)+'</div>'
+    +'<small>📅 '+esc(p.date)+' • '+p.files.length+' file(s)'+(p.note?' • '+esc(p.note):'')+'</small>'
+    +'<div style="margin-top:8px">'+p.files.map((f,i)=>'<a class="chip" style="cursor:pointer" onclick="window.open(\''+f.data+'\')">📎 '+esc(f.name)+'</a>').join('')+'</div>'
+    +(p.marks!=null?'<div class="okbox" style="margin-top:8px">⭐ <b>Marks: '+p.marks+'</b>'+(p.comment?'<br>💬 '+esc(p.comment):'')+'</div>':'')
+    +(p.corrected?'<a class="chip green" style="cursor:pointer;margin-top:6px" onclick="window.open(\''+p.corrected.data+'\')">📄 Corrected paper uploaded</a>':'')
+    +'</div>').join(''):'<div class="empty"><span class="big">✍️</span>No submissions yet. Submit your first paper above!</div>')
+  +'<div class="warnbox">🔒 Privacy: only YOU and the teacher can see your submissions, marks and feedback.</div></div>';
+}
+function afterSPapers(){
+  const inp=$('#wp_files');
+  if(inp)inp.addEventListener('change',async e=>{
+    V.f.wp=V.f.wp||[];
+    for(const f of e.target.files){try{V.f.wp.push(await fileToB64(f))}catch(err){toast(err.message,'err')}}
+    renderWpPrev();inp.value='';
+  });
+}
+function renderWpPrev(){const d=$('#wp_prev');if(d)d.innerHTML=(V.f.wp||[]).map((f,i)=>'<div class="file-item">📎 '+esc(f.name)+' <button class="x" onclick="V.f.wp.splice('+i+',1);renderWpPrev()">×</button></div>').join('')}
+function submitPaper(){
+  const s=student();
+  const title=$('#wp_title').value.trim();
+  if(!title)return toast('Enter paper title','err');
+  if(!V.f.wp||!V.f.wp.length)return toast('Upload at least one file','err');
+  const late=new Date().getHours()>=0; // simple: always check admin-set due? keep simple
+  DB.papers.unshift({id:uid('wp'),studentId:s.id,title,note:$('#wp_note').value.trim(),files:V.f.wp,status:'submitted',marks:null,comment:'',corrected:null,date:today()});
+  V.f={};log('Paper submitted: '+s.name+' – '+title);save();
+  pushNotif('Paper Submitted ✍️','You submitted "'+title+'" for marking.',audFor(s),s.id);
+  toast('Paper submitted!','ok');render();
+}
+
+/* ---------- PURCHASES / NOTIFS / PROFILE ---------- */
+function vSPurchases(){
+  const s=student();if(!s)return '';
+  const mine=DB.payments.filter(p=>p.studentId===s.id);
+  return '<div class="wrap"><h2 style="color:var(--navy)">💳 My Payments</h2><div class="line"></div>'
+  +(mine.length?'<div class="table-wrap"><table><tr><th>Package</th><th>Amount</th><th>Ref</th><th>Date</th><th>Status</th></tr>'
+    +mine.map(p=>'<tr><td>'+esc(p.packName)+'</td><td>'+money(p.amount)+'</td><td>'+esc(p.ref)+'</td><td>'+esc(p.date)+'</td><td>'+statusChip(p.status)+(p.status==='rejected'&&p.reason?'<br><small style="color:var(--bad)">'+esc(p.reason)+'</small>':'')+'</td></tr>').join('')+'</table></div>'
+  :'<div class="empty"><span class="big">💳</span>No payments yet. Buy a pack to get started!</div>')+'</div>';
+}
+function vSNotifs(){
+  const s=student();if(!s)return '';
+  const list=myNotifs(s);
+  list.forEach(n=>{if(!n.readBy.includes(s.id))n.readBy.push(s.id)});
+  setTimeout(()=>{save();renderTopbar()},50);
+  return '<div class="wrap"><h2 style="color:var(--navy)">🔔 Notifications</h2><div class="line"></div>'
+  +(list.length?list.map(n=>notifHtml(n,s)).join(''):'<div class="empty">No notifications</div>')+'</div>';
+}
+function vSProfile(){
+  const s=student();if(!s)return '';
+  return '<div class="wrap" style="max-width:560px"><h2 style="color:var(--navy)">👤 My Profile</h2><div class="line"></div>'
+  +'<div class="card"><h3>'+esc(s.name)+'</h3>'
+  +'<p style="font-size:14px;line-height:2;margin-top:6px">🆔 <span class="kbd">'+esc(s.id)+'</span><br>🎓 A/L Year: <b>'+s.year+'</b><br>🏫 Class: <b>'+(s.type==='online'?'Online':'Physical – '+esc(s.institute))+'</b><br>📱 WhatsApp: <b>'+esc(s.whatsapp)+'</b>'
+  +(s.parent?'<br>👨‍👩‍👦 Guardian: <b>'+esc(s.parent)+'</b>':'')+(s.address?'<br>🏠 Address: <b>'+esc(s.address)+'</b>':'')+(s.phone2?'<br>📞 Alt. Phone: <b>'+esc(s.phone2)+'</b>':'')
+  +'<br>📅 Joined: <b>'+esc(s.joined)+'</b></p></div>'
+  +'<div class="card" style="margin-top:14px"><h3>🔑 Change Password</h3><label>Current Password</label><input id="cp_old" type="password"><label>New Password (min 5)</label><input id="cp_new" type="password"><label>Confirm New</label><input id="cp_new2" type="password"><button class="btn block" onclick="changePass()">Update Password</button></div>'
+  +'<button class="btn bad block" onclick="doLogout()">🚪 Logout</button></div>';
+}
+async function changePass(){
+  const s=student();
+  if(await hash($('#cp_old').value)!==s.pass)return toast('Current password incorrect','err');
+  const n=$('#cp_new').value;
+  if(n.length<5)return toast('Min 5 characters','err');
+  if(n!==$('#cp_new2').value)return toast('Passwords do not match','err');
+  s.pass=await hash(n);save();toast('Password updated!','ok');render();
+}
+</script><script>
+/* ---------- ADMIN ---------- */
+function mustChangeBox(){
+  if(DB.admin.mustChange)return '<div class="modal"><div class="modal-box"><h3>🔐 Security: Set a New Password</h3><p style="font-size:13px;color:var(--muted)">You are using the initial admin password. You must change it now.</p><label>New Password (min 8, mix of letters & numbers)</label><input id="np1" type="password"><label>Confirm</label><input id="np2" type="password"><div id="nperr" style="color:var(--bad);font-size:13px;margin-top:8px;font-weight:600"></div><button class="btn block" onclick="forcePass()">Set New Password</button></div></div>';
+  return '';
+}
+async function forcePass(){
+  const p=$('#np1').value;
+  if(p.length<8||!/^[a-zA-Z0-9@#%!$&*]+$/.test(p))return $('#nperr').textContent='Min 8 characters.';
+  if(p!==$('#np2').value)return $('#nperr').textContent='Passwords do not match.';
+  DB.admin.pass=await hash(p);DB.admin.mustChange=false;log('Admin password changed');save();toast('Password updated!','ok');render();
+}
+function vADash(){
+  const st=DB.students,pay=DB.payments;
+  const byY=YEARS.map(y=>st.filter(s=>s.year===y).length);
+  const max=Math.max(1,...byY);
+  return mustChangeBox()
+  +'<h2 style="color:var(--navy)">📊 Dashboard</h2><div class="line"></div>'
+  +'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr))">'
+  +statCard(st.length,'Total Students','👨‍🎓')+statCard(st.filter(s=>s.type==='online').length,'Online','🌐')+statCard(st.filter(s=>s.type==='physical').length,'Physical','🏫')
+  +statCard(pay.filter(p=>p.status==='pending').length,'Pending Payments','⏳')+statCard(pay.filter(p=>p.status==='approved').length,'Approved','✅')
+  +statCard(DB.packs.length,'Monthly Packs','📦')+statCard(DB.lessonPacks.length,'Lesson Packs','📚')
+  +statCard(DB.papers.filter(p=>['submitted','review'].includes(p.status)).length,'Papers To Mark','✍️')+'</div>'
+  +'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:16px">'
+  +'<div class="card"><h3>🎓 Students by A/L Year</h3><div class="barchart">'+YEARS.map((y,i)=>'<div class="bar"><span>'+byY[i]+'</span><div style="height:'+(byY[i]/max*100)+'%"></div><span>A/L '+y+'</span></div>').join('')+'</div></div>'
+  +'<div class="card"><h3>🕒 Recent Activity</h3>'+(DB.logs.slice(0,8).map(l=>'<div style="font-size:12.5px;padding:6px 0;border-bottom:1px solid #eef2f9"><b>'+esc(l.a)+'</b><br><small>'+esc(l.t)+'</small></div>').join('')||'<div class="empty">No activity</div>')+'</div></div>';
+}
+function statCard(n,l,ic){return '<div class="stat"><div style="font-size:20px">'+ic+'</div><div class="num">'+n+'</div><div class="lbl">'+l+'</div></div>'}
+
+/* --- students --- */
+function vAStudents(){
+  const q=(V.stuQ||'').toLowerCase(),f=V.stuF;
+  let list=DB.students.filter(s=>
+    (!q||s.name.toLowerCase().includes(q)||s.whatsapp.includes(q)||s.id.toLowerCase().includes(q))&&
+    (!f.year||s.year===f.year)&&(!f.type||s.type===f.type)&&(!f.inst||s.institute===f.inst));
+  return '<h2 style="color:var(--navy)">👨‍🎓 Student Management</h2><div class="line"></div>'
+  +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><input style="flex:2;min-width:180px" placeholder="🔍 Search name / phone / ID" value="'+esc(V.stuQ||'')+'" oninput="V.stuQ=this.value;render()">'
+  +'<select style="flex:1;min-width:110px" onchange="V.stuF.year=this.value?Number(this.value):null;render()"><option value="">All Years</option>'+YEARS.map(y=>'<option '+(f.year===y?'selected':'')+'>'+y+'</option>').join('')+'</select>'
+  +'<select style="flex:1;min-width:110px" onchange="V.stuF.type=this.value||null;render()"><option value="">All Types</option><option value="online" '+(f.type==='online'?'selected':'')+'>Online</option><option value="physical" '+(f.type==='physical'?'selected':'')+'>Physical</option></select>'
+  +'<select style="flex:1;min-width:110px" onchange="V.stuF.inst=this.value||null;render()"><option value="">All Institutes</option>'+INSTITUTES.map(i=>'<option '+(f.inst===i?'selected':'')+'>'+i+'</option>').join('')+'</select></div>'
+  +'<p style="font-size:13px;color:var(--muted);margin-bottom:8px">'+list.length+' student(s) found</p>'
+  +(list.length?'<div class="table-wrap"><table><tr><th>ID</th><th>Name</th><th>Type</th><th>Year</th><th>WhatsApp</th><th>Status</th><th>Actions</th></tr>'
+  +list.map(s=>'<tr><td><span class="kbd">'+esc(s.id)+'</span></td><td><b>'+esc(s.name)+'</b></td><td>'+(s.type==='online'?'🌐 Online':'🏫 '+esc(s.institute))+'</td><td>'+s.year+'</td><td>'+esc(s.whatsapp)+'</td><td>'+statusChip(s.status)+'</td>'
+  +'<td style="white-space:nowrap"><button class="btn sm" onclick="viewStu(\''+s.id+'\')">View</button> <button class="btn sm warn" onclick="editStu(\''+s.id+'\')">Edit</button> <button class="btn sm '+(s.status==='active'?'bad':'ok')+'" onclick="toggleStu(\''+s.id+'\')">'+(s.status==='active'?'Deactivate':'Activate')+'</button> <button class="btn sm dark" onclick="resetStuPass(\''+s.id+'\')">Reset PW</button> <button class="btn sm bad" onclick="delStu(\''+s.id+'\')">✕</button></td></tr>').join('')+'</table></div>'
+  :'<div class="empty"><span class="big">👨‍🎓</span>No students found. Students appear here after registration.</div>');
+}
+function viewStu(id){
+  const s=DB.students.find(x=>x.id===id);if(!s)return;
+  const buys=DB.payments.filter(p=>p.studentId===id),papers=DB.papers.filter(p=>p.studentId===id);
+  openModal('<h3>👤 '+esc(s.name)+'</h3><span class="kbd">'+esc(s.id)+'</span> '+statusChip(s.status)
+  +'<p style="font-size:13.5px;line-height:2;margin-top:10px">📱 '+esc(s.whatsapp)+(s.phone2?' • '+esc(s.phone2):'')+(s.parent?'<br>👨‍👩‍👦 '+esc(s.parent):'')+(s.address?'<br>🏠 '+esc(s.address):'')+'<br>🎓 A/L '+s.year+' • '+(s.type==='online'?'Online class':'Physical – '+esc(s.institute))+'<br>📅 Joined '+esc(s.joined)+'</p><div class="divider"></div>'
+  +'<b>💳 Payments ('+buys.length+')</b>'+(buys.map(p=>'<div style="font-size:12.5px;padding:4px 0">'+esc(p.packName)+' — '+money(p.amount)+' '+statusChip(p.status)+'</div>').join('')||'<br><small>None</small>')
+  +'<div class="divider"></div><b>✍️ Written Papers ('+papers.length+')</b>'+(papers.map(p=>'<div style="font-size:12.5px;padding:4px 0">'+esc(p.title)+' '+statusChip(p.status)+(p.marks!=null?' — '+p.marks+' marks':'')+'</div>').join('')||'<br><small>None</small>'));
+}
+function editStu(id){
+  const s=DB.students.find(x=>x.id===id);if(!s)return;
+  openModal('<h3>✏️ Edit Student</h3><label>Full Name</label><input id="es_name" value="'+esc(s.name)+'"><label>WhatsApp</label><input id="es_wa" value="'+esc(s.whatsapp)+'">'+(s.type==='online'?'<label>Guardian</label><input id="es_parent" value="'+esc(s.parent||'')+'"><label>Address</label><input id="es_addr" value="'+esc(s.address||'')+'"><label>2nd Phone</label><input id="es_t2" value="'+esc(s.phone2||'')+'">':'')
+  +'<label>A/L Year</label><select id="es_year">'+YEARS.map(y=>'<option '+(s.year===y?'selected':'')+'>'+y+'</option>').join('')+'</select>'
+  +(s.type==='physical'?'<label>Institute</label><select id="es_inst">'+INSTITUTES.map(i=>'<option '+(s.institute===i?'selected':'')+'>'+i+'</option>').join('')+'</select>':'')
+  +'<button class="btn block" onclick="saveStuEdit(\''+id+'\')">💾 Save Changes</button>');
+}
+function saveStuEdit(id){
+  const s=DB.students.find(x=>x.id===id);if(!s)return;
+  s.name=$('#es_name').value.trim()||s.name;s.whatsapp=$('#es_wa').value.trim()||s.whatsapp;s.year=Number($('#es_year').value);
+  if($('#es_parent'))s.parent=$('#es_parent').value.trim();if($('#es_addr'))s.address=$('#es_addr').value.trim();if($('#es_t2'))s.phone2=$('#es_t2').value.trim();
+  if($('#es_inst'))s.institute=$('#es_inst').value;
+  log('Student edited: '+s.name);save();closeModal();toast('Student updated','ok');render();
+}
+function toggleStu(id){const s=DB.students.find(x=>x.id===id);if(!s)return;s.status=s.status==='active'?'inactive':'active';log('Student '+(s.status==='active'?'activated':'deactivated')+': '+s.name);save();render();toast(s.name+' is now '+s.status,s.status==='active'?'ok':'err')}
+async function resetStuPass(id){
+  const s=DB.students.find(x=>x.id===id);if(!s)return;
+  const p=prompt('Enter new temporary password for '+s.name+' (min 5 chars):');if(!p)return;
+  if(p.length<5)return toast('Min 5 characters','err');
+  s.pass=await hash(p);log('Password reset for: '+s.name);save();toast('Password reset. Tell the student: '+p,'ok');
+}
+function delStu(id){
+  const s=DB.students.find(x=>x.id===id);if(!s)return;
+  if(!confirm('Delete '+s.name+' ('+s.id+')? This also removes their payments and papers. This cannot be undone!'))return;
+  DB.students=DB.students.filter(x=>x.id!==id);DB.payments=DB.payments.filter(p=>p.studentId!==id);DB.papers=DB.papers.filter(p=>p.studentId!==id);
+  log('Student deleted: '+s.name);save();render();toast('Student deleted','err');
+}
+
+/* --- payments --- */
+function vAPayments(){
+  const f=V.payFilter;
+  let list=DB.payments.filter(p=>f==='all'||p.status===f);
+  return '<h2 style="color:var(--navy)">💳 Payment Management</h2><div class="line"></div>'
+  +'<div class="pill-row">'+['all','pending','approved','rejected'].map(x=>'<button class="pill '+(f===x?'on':'')+'" onclick="V.payFilter=\''+x+'\';render()">'+x[0].toUpperCase()+x.slice(1)+' ('+DB.payments.filter(p=>x==='all'||p.status===x).length+')</button>').join('')+'</div>'
+  +(list.length?'<div class="table-wrap"><table><tr><th>Student</th><th>Package</th><th>Amount</th><th>Ref</th><th>Receipt</th><th>Date</th><th>Status</th><th>Actions</th></tr>'
+  +list.map(p=>{const s=DB.students.find(x=>x.id===p.studentId);return '<tr><td><b>'+(s?esc(s.name):'?')+'</b><br><small>'+esc(p.studentId)+'</small></td><td>'+esc(p.packName)+'</td><td>'+money(p.amount)+'</td><td>'+esc(p.ref)+'</td>'
+  +'<td><button class="btn sm" onclick="viewReceipt(\''+p.id+'\')">👁 View</button></td><td>'+esc(p.date)+'</td><td>'+statusChip(p.status)+(p.reason?'<br><small style="color:var(--bad)">'+esc(p.reason)+'</small>':'')+'</td>'
+  +'<td style="white-space:nowrap">'+(p.status!=='approved'?'<button class="btn sm ok" onclick="approvePay(\''+p.id+'\')">✓ Approve</button> ':'')+(p.status!=='rejected'?'<button class="btn sm bad" onclick="rejectPay(\''+p.id+'\')">✕ Reject</button>':'')+'</td></tr>'}).join('')+'</table></div>'
+  :'<div class="empty"><span class="big">💳</span>No '+f+' payments.</div>');
+}
+function viewReceipt(id){
+  const p=DB.payments.find(x=>x.id===id);if(!p)return;
+  const s=DB.students.find(x=>x.id===p.studentId);
+  openModal('<h3>🧾 Receipt — '+esc(p.packName)+'</h3><small>'+(s?esc(s.name)+' • ':'')+esc(p.studentId)+' • '+money(p.amount)+' • Ref: '+esc(p.ref)+' • '+esc(p.date)+'</small>'
+  +'<div style="margin-top:12px;border:1px solid #dbe7fa;border-radius:12px;overflow:hidden;max-height:60vh">'+(p.receipt.type==='application/pdf'
+    ?'<iframe src="'+p.receipt.data+'" style="width:100%;height:55vh;border:0"></iframe>'
+    :'<img src="'+p.receipt.data+'" style="width:100%;display:block">')+'</div>');
+}
+function approvePay(id){
+  const p=DB.payments.find(x=>x.id===id);if(!p||p.status==='approved')return;
+  p.status='approved';p.reason='';
+  pushNotif('Payment Approved ✅','Your payment for "'+p.packName+'" ('+money(p.amount)+') is approved! Access is now unlocked.',null,p.studentId);
+  log('Payment APPROVED: '+p.studentId+' → '+p.packName);save();render();toast('Payment approved — access granted!','ok');
+}
+function rejectPay(id){
+  const p=DB.payments.find(x=>x.id===id);if(!p)return;
+  openModal('<h3>✕ Reject Payment</h3><p style="font-size:13px;color:var(--muted)">'+esc(p.studentId)+' — '+esc(p.packName)+'</p><label>Rejection Reason (student will see this)</label><input id="rj_reason" placeholder="e.g. Receipt unclear / wrong amount"><button class="btn bad block" onclick="doReject(\''+id+'\')">Reject Payment</button>');
+}
+function doReject(id){
+  const p=DB.payments.find(x=>x.id===id);if(!p)return;
+  const r=$('#rj_reason').value.trim();if(!r)return toast('Enter a rejection reason','err');
+  p.status='rejected';p.reason=r;
+  pushNotif('Payment Rejected ❌','Your payment for "'+p.packName+'" was rejected. Reason: '+r,null,p.studentId);
+  log('Payment REJECTED: '+p.studentId+' — '+r);save();closeModal();render();toast('Payment rejected','err');
+}
+</script><script>
+/* --- access editor (shared) --- */
+function accEditor(a,px){
+  a=a||{};
+  return '<label>🔓 Access Rules</label><label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="'+px+'_free" style="width:auto" '+(a.free?'checked':'')+'> FREE for all logged-in students</label>'
+  +'<label style="margin-top:10px">Allowed A/L Years</label><div style="display:flex;gap:12px;flex-wrap:wrap">'+YEARS.map(y=>'<label style="font-weight:500;display:flex;gap:5px;align-items:center;margin:0"><input type="checkbox" id="'+px+'_y'+y+'" style="width:auto" '+((!a.years||a.years.includes(y))?'checked':'')+'> '+y+'</label>').join('')+'</div>'
+  +'<label>Allowed Class Types</label><div style="display:flex;gap:12px">'+['online','physical'].map(t=>'<label style="font-weight:500;display:flex;gap:5px;align-items:center;margin:0"><input type="checkbox" id="'+px+'_t'+t+'" style="width:auto" '+((!a.types||a.types.includes(t))?'checked':'')+'> '+t+'</label>').join('')+'</div>'
+  +'<label>Allowed Institutes (physical only)</label><div style="display:flex;gap:12px;flex-wrap:wrap">'+INSTITUTES.map(i=>'<label style="font-weight:500;display:flex;gap:5px;align-items:center;margin:0"><input type="checkbox" id="'+px+'_i'+i.replace(/\s/g,'')+'" style="width:auto" '+((!a.institutes||a.institutes.includes(i))?'checked':'')+'> '+i+'</label>').join('')+'</div>'
+  +'<label>Requires Purchase Of (locks until approved payment)</label><select id="'+px+'_pack"><option value="">— None —</option>'+DB.packs.concat(DB.lessonPacks).map(p=>'<option value="'+p.id+'" '+(a.packId===p.id?'selected':'')+'>'+esc(p.name)+'</option>').join('')+'</select>';
+}
+function accCollect(px){
+  if($('#'+px+'_free')&&$('#'+px+'_free').checked)return {free:1};
+  return {years:YEARS.filter(y=>$('#'+px+'_y'+y).checked),types:['online','physical'].filter(t=>$('#'+px+'_t'+t).checked),institutes:INSTITUTES.filter(i=>$('#'+px+'_i'+i.replace(/\s/g,'')).checked),packId:($('#'+px+'_pack')?$('#'+px+'_pack').value:'')||''};
+}
+function ytFix(u){
+  u=(u||'').trim();if(!u)return '';
+  let m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([\w-]{6,})/);
+  if(m)return 'https://www.youtube.com/embed/'+m[1];
+  if(u.includes('youtube.com/embed/'))return u;
+  return u;
+}
+
+/* --- monthly packs --- */
+function vAPacks(){
+  return '<h2 style="color:var(--navy)">📦 Monthly Pack Management</h2><div class="line"></div>'
+  +'<div class="grid">'+DB.packs.map(p=>'<div class="card"><h3>'+esc(p.name)+'</h3><div class="price">'+money(p.price)+'</div><p style="font-size:12.5px;color:var(--muted)">'+esc(p.desc||'')+'</p><div>'+accessChips(p.access)+'</div>'
+  +'<button class="btn sm block" style="margin-top:8px" onclick="openPackEdit(\''+p.id+'\',false)">✏️ Edit</button></div>').join('')+'</div>';
+}
+function openPackEdit(id,isLP){
+  const list=isLP?DB.lessonPacks:DB.packs;const p=list.find(x=>x.id===id);if(!p)return;
+  openModal('<h3>✏️ '+(isLP?'Lesson Pack':'Monthly Pack')+'</h3><label>Name</label><input id="ep_name" value="'+esc(p.name)+'"><label>Price (LKR)</label><input id="ep_price" type="number" value="'+p.price+'"><label>Description</label><textarea id="ep_desc" rows="3">'+esc(p.desc||'')+'</textarea>'+accEditor(p.access,'ep')
+  +'<button class="btn block" onclick="savePackEdit(\''+id+'\','+isLP+')">💾 Save</button>');
+}
+function savePackEdit(id,isLP){
+  const list=isLP?DB.lessonPacks:DB.packs;const p=list.find(x=>x.id===id);if(!p)return;
+  p.name=$('#ep_name').value.trim()||p.name;p.price=parseFloat($('#ep_price').value)||p.price;p.desc=$('#ep_desc').value;p.access=accCollect('ep');
+  log('Pack edited: '+p.name);save();closeModal();render();toast('Saved','ok');
+}
+
+/* --- monthly classes --- */
+function vAClasses(){
+  const mon=V.selMonth||MONTHS[new Date().getMonth()];
+  const mc=DB.classes.find(c=>c.month===mon);
+  return '<h2 style="color:var(--navy)">🎬 Monthly Class Management — '+mon+'</h2><div class="line"></div>'
+  +'<div class="pill-row">'+MONTHS.map(m=>'<button class="pill '+(m===mon?'on':'')+'" onclick="go(\'aClasses\',{selMonth:\''+m+'\'})">'+m+'</button>').join('')+'</div>'
+  +'<div class="card" style="margin-bottom:16px"><h3>➕ Add Lesson to '+mon+'</h3>'
+  +'<label>Lesson Title *</label><input id="cl_title" placeholder="e.g. Unit 01 – Nature of Business">'
+  +'<label>Lesson Date</label><input id="cl_date" type="date">'
+  +'<label>Description</label><input id="cl_desc" placeholder="Short description">'
+  +'<label>Video (YouTube link or embed URL — students never see the raw link)</label><input id="cl_video" placeholder="https://youtu.be/... or Zoom recording embed">'
+  +'<label>Notes PDF (optional)</label><input id="cl_notes" type="file" accept="application/pdf,image/png,image/jpeg">'
+  +'<div id="cl_prev" style="margin-top:6px"></div>'+accEditor({years:YEARS.slice(),types:['online','physical']},'cl')
+  +'<button class="btn block" onclick="addLesson(\''+mon+'\')">➕ Add Lesson</button></div>'
+  +(mc&&mc.lessons.length?'<h3 style="color:var(--navy);margin-bottom:8px">📼 Lessons ('+mc.lessons.length+')</h3>'
+  +mc.lessons.map((l,i)=>'<div class="card" style="margin-bottom:10px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><div><b>'+(i+1)+'. '+esc(l.title)+'</b> '+(l.video?'<span class="chip green">🎬 video</span>':'')+(l.notes&&l.notes.length?'<span class="chip">📄 notes</span>':'')+'<br><small>📅 '+esc(l.date||'')+'</small><div>'+accessChips(l.access)+'</div></div>'
+  +'<div><button class="btn sm warn" onclick="openLessonEdit(\''+mon+'\','+i+')">✏️ Edit</button> <button class="btn sm bad" onclick="delLesson(\''+mon+'\','+i+')">✕</button></div></div>').join('')
+  :'<div class="empty"><span class="big">🎬</span>No lessons in '+mon+' yet. Add the first one above!</div>')
+  +'<div class="warnbox">🔒 Tip: set “Requires Purchase Of” to a Monthly Pack so only paying students can watch. For stronger video protection use a private Vimeo/Cloudflare Stream embed.</div>';
+}
+function afterAClasses(){
+  const inp=$('#cl_notes');
+  if(inp)inp.addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{V.f.clNotes=await fileToB64(f);$('#cl_prev').innerHTML='<div class="file-item">📎 '+esc(f.name)+'</div>'}catch(err){toast(err.message,'err')}
+  });
+}
+function addLesson(mon){
+  const mc=DB.classes.find(c=>c.month===mon);
+  const t=$('#cl_title').value.trim();if(!t)return toast('Enter lesson title','err');
+  const notes=[];
+  if(V.f.clNotes){const pdf={id:uid('pdf'),name:V.f.clNotes.name,cat:'Lesson Notes',year:0,file:V.f.clNotes,download:true,access:{packId:$('#cl_pack').value||''}};DB.pdfs.push(pdf);notes.push({id:pdf.id,name:pdf.name})}
+  mc.lessons.push({id:uid('ls'),title:t,date:$('#cl_date').value,desc:$('#cl_desc').value.trim(),video:ytFix($('#cl_video').value),notes,access:accCollect('cl')});
+  log('Lesson added: '+mon+' – '+t);save();V.f={};render();toast('Lesson added to '+mon,'ok');
+}
+function openLessonEdit(mon,i){
+  const l=DB.classes.find(c=>c.month===mon).lessons[i];
+  openModal('<h3>✏️ Edit Lesson</h3><label>Title</label><input id="le_t" value="'+esc(l.title)+'"><label>Date</label><input id="le_d" type="date" value="'+esc(l.date||'')+'"><label>Description</label><input id="le_desc" value="'+esc(l.desc||'')+'"><label>Video URL</label><input id="le_v" value="'+esc(l.video||'')+'">'+accEditor(l.access,'le')
+  +'<button class="btn block" onclick="saveLessonEdit(\''+mon+'\','+i+')">💾 Save</button>');
+}
+function saveLessonEdit(mon,i){
+  const l=DB.classes.find(c=>c.month===mon).lessons[i];
+  l.title=$('#le_t').value.trim()||l.title;l.date=$('#le_d').value;l.desc=$('#le_desc').value;l.video=ytFix($('#le_v').value);l.access=accCollect('le');
+  save();closeModal();render();toast('Lesson saved','ok');
+}
+function delLesson(mon,i){
+  if(!confirm('Delete this lesson?'))return;
+  DB.classes.find(c=>c.month===mon).lessons.splice(i,1);save();render();toast('Lesson deleted','err');
+}
+
+/* --- lesson packs --- */
+function vALPacks(){
+  return '<h2 style="color:var(--navy)">📚 Lesson Pack Management</h2><div class="line"></div>'
+  +'<div class="grid">'+DB.lessonPacks.map(p=>'<div class="card"><h3>'+esc(p.name)+'</h3><div class="price">'+money(p.price)+'</div><p style="font-size:12.5px;color:var(--muted)">'+esc(p.desc||'')+'</p><div>'+accessChips(p.access)+'</div><small>🎬 '+(p.items||[]).length+' recordings</small>'
+  +'<div style="display:flex;gap:6px;margin-top:8px"><button class="btn sm" style="flex:1" onclick="openPackEdit(\''+p.id+'\',true)">✏️ Edit</button><button class="btn sm dark" style="flex:1" onclick="openLPItems(\''+p.id+'\')">🎬 Contents</button></div></div>').join('')+'</div>';
+}
+function openLPItems(id){
+  const p=DB.lessonPacks.find(x=>x.id===id);if(!p)return;p.items=p.items||[];
+  openModal('<h3>🎬 '+esc(p.name)+' — Contents</h3>'
+  +(p.items.map((it,i)=>'<div class="file-item"><span>▶️ '+esc(it.title)+'</span>'+(it.pdf?' <a onclick="viewPdf(\''+it.pdf.id+'\')" style="cursor:pointer">📄</a>':'')+'<button class="x" onclick="delLPItem(\''+id+'\','+i+')">×</button></div>').join('')||'<p style="font-size:13px;color:var(--muted)">No recordings yet.</p>')
+  +'<div class="divider"></div><label>New Recording Title</label><input id="li_t" placeholder="e.g. Part 1 – Business Introduction">'
+  +'<label>YouTube / Embed URL</label><input id="li_v" placeholder="https://youtu.be/..."><label>PDF (optional)</label><input id="li_pdf" type="file" accept="application/pdf,image/png,image/jpeg"><div id="li_prev"></div>'
+  +'<button class="btn block" onclick="addLPItem(\''+id+'\')">➕ Add Recording</button>');
+  $('#li_pdf').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{V.f.lipdf=await fileToB64(f);$('#li_prev').innerHTML='<div class="file-item">📎 '+esc(f.name)+'</div>'}catch(err){toast(err.message,'err')}
+  });
+}
+function addLPItem(id){
+  const p=DB.lessonPacks.find(x=>x.id===id);p.items=p.items||[];
+  const t=$('#li_t').value.trim();if(!t)return toast('Enter title','err');
+  let pdf=null;
+  if(V.f.lipdf){pdf={id:uid('pdf'),name:V.f.lipdf.name,cat:'Lesson Notes',year:0,file:V.f.lipdf,download:true,access:{packId:id}};DB.pdfs.push(pdf)}
+  p.items.push({id:uid('it'),title:t,video:ytFix($('#li_v').value),pdf:pdf?{id:pdf.id,name:pdf.name}:null});
+  log('Recording added to '+p.name+': '+t);save();V.f={};openLPItems(id);render();toast('Recording added','ok');
+}
+function delLPItem(pid,i){
+  const p=DB.lessonPacks.find(x=>x.id===pid);const it=p.items[i];
+  if(it.pdf)DB.pdfs=DB.pdfs.filter(d=>d.id!==it.pdf.id);
+  p.items.splice(i,1);save();openLPItems(pid);render();
+}
+
+/* --- tute pdfs --- */
+function vAPdfs(){
+  return '<h2 style="color:var(--navy)">📄 Tute PDF Management</h2><div class="line"></div>'
+  +'<div class="card" style="margin-bottom:16px"><h3>➕ Upload Document</h3><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">'
+  +'<div><label>Title *</label><input id="pd_name" placeholder="e.g. Unit 03 Smart Notes"></div>'
+  +'<div><label>Category</label><select id="pd_cat">'+PDF_CATS.slice(1).map(c=>'<option>'+c+'</option>').join('')+'</select></div>'
+  +'<div><label>A/L Year</label><select id="pd_year"><option value="0">All Years</option>'+YEARS.map(y=>'<option>'+y+'</option>').join('')+'</select></div>'
+  +'<div><label>File (PDF / PNG / JPG) *</label><input id="pd_file" type="file" accept="application/pdf,image/png,image/jpeg"></div></div>'
+  +'<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="pd_dl" style="width:auto" checked> Allow students to download</label>'
+  +'<div id="pd_prev" style="margin-top:6px"></div>'+accEditor({years:YEARS.slice(),types:['online','physical']},'pd')
+  +'<button class="btn block" onclick="addPdf()">⬆ Upload Document</button></div>'
+  +(DB.pdfs.length?'<div class="table-wrap"><table><tr><th>Title</th><th>Category</th><th>Year</th><th>Download</th><th>Access</th><th>Actions</th></tr>'
+  +DB.pdfs.map(p=>'<tr><td><b>'+esc(p.name)+'</b></td><td>'+esc(p.cat)+'</td><td>'+(p.year||'All')+'</td><td>'+(p.download?'✅':'❌')+'</td><td>'+accessChips(p.access)+'</td>'
+  +'<td><button class="btn sm" onclick="viewPdf(\''+p.id+'\')">👁</button> <button class="btn sm bad" onclick="delPdf(\''+p.id+'\')">✕</button></td></tr>').join('')+'</table></div>'
+  :'<div class="empty">No documents uploaded yet.</div>');
+}
+function afterAPdfs(){
+  const inp=$('#pd_file');
+  if(inp)inp.addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{V.f.pdf=await fileToB64(f);$('#pd_prev').innerHTML='<div class="file-item">📎 '+esc(f.name)+'</div>'}catch(err){toast(err.message,'err')}
+  });
+}
+function addPdf(){
+  const n=$('#pd_name').value.trim();if(!n)return toast('Enter title','err');
+  if(!V.f.pdf)return toast('Choose a file','err');
+  const a=accCollect('pd');const y=Number($('#pd_year').value);
+  if(y)a.years=[y];
+  DB.pdfs.unshift({id:uid('pdf'),name:n,cat:$('#pd_cat').value,year:y,file:V.f.pdf,download:$('#pd_dl').checked,access:a});
+  pushNotif('📄 New PDF Uploaded','"'+n+'" has been added to Tute PDFs.',{all:1});
+  log('PDF uploaded: '+n);save();V.f={};render();toast('Document uploaded','ok');
+}
+function delPdf(id){if(!confirm('Delete this document?'))return;DB.pdfs=DB.pdfs.filter(p=>p.id!==id);save();render();toast('Deleted','err')}
+
+/* --- written papers (admin) --- */
+function vAPapers(){
+  const list=DB.papers;
+  return '<h2 style="color:var(--navy)">✍️ Written Paper Management</h2><div class="line"></div>'
+  +(list.length?'<div class="table-wrap"><table><tr><th>Student</th><th>Title</th><th>Files</th><th>Date</th><th>Status</th><th>Marks</th><th>Actions</th></tr>'
+  +list.map(p=>{const s=DB.students.find(x=>x.id===p.studentId);return '<tr><td><b>'+(s?esc(s.name):'?')+'</b><br><small>'+esc(p.studentId)+'</small></td><td>'+esc(p.title)+(p.note?'<br><small>'+esc(p.note)+'</small>':'')+'</td>'
+  +'<td>'+p.files.map(f=>'<a class="chip" style="cursor:pointer" onclick="window.open(\''+f.data+'\')">📎 '+esc(f.name.slice(0,14))+'</a>').join('')+'</td><td>'+esc(p.date)+'</td><td>'+statusChip(p.status)+'</td><td>'+(p.marks!=null?'<b>'+p.marks+'</b>':'—')+'</td>'
+  +'<td style="white-space:nowrap"><button class="btn sm" onclick="openMark(\''+p.id+'\')">📝 Mark</button> <button class="btn sm bad" onclick="delPaper(\''+p.id+'\')">✕</button></td></tr>'}).join('')+'</table></div>'
+  :'<div class="empty"><span class="big">✍️</span>No written paper submissions yet.</div>');
+}
+function openMark(id){
+  const p=DB.papers.find(x=>x.id===id);if(!p)return;
+  const s=DB.students.find(x=>x.id===p.studentId);
+  openModal('<h3>📝 Mark: '+esc(p.title)+'</h3><small>'+(s?esc(s.name)+' • ':'')+esc(p.studentId)+'</small>'
+  +'<p style="margin:8px 0">'+p.files.map(f=>'<a class="chip" style="cursor:pointer" onclick="window.open(\''+f.data+'\')">📎 '+esc(f.name.slice(0,18))+'</a>').join('')+'</p>'
+  +'<label>Marks</label><input id="mk_m" type="number" value="'+(p.marks!=null?p.marks:'')+'" placeholder="e.g. 78">'
+  +'<label>Feedback Comment</label><textarea id="mk_c" rows="3" placeholder="Feedback for the student...">'+esc(p.comment||'')+'</textarea>'
+  +'<label>Status</label><select id="mk_s">'+['submitted','review','marked','resubmit','late'].map(x=>'<option '+(p.status===x?'selected':'')+'>'+x+'</option>').join('')+'</select>'
+  +'<label>Upload Corrected Paper (optional)</label><input id="mk_f" type="file" accept="application/pdf,image/png,image/jpeg"><div id="mk_prev"></div>'
+  +'<button class="btn block" onclick="saveMark(\''+id+'\')">💾 Save Marking</button>');
+  $('#mk_f').addEventListener('change',async e=>{
+    const f=e.target.files[0];if(!f)return;
+    try{V.f.mk=await fileToB64(f);$('#mk_prev').innerHTML='<div class="file-item">📎 '+esc(f.name)+'</div>'}catch(err){toast(err.message,'err')}
+  });
+}
+function saveMark(id){
+  const p=DB.papers.find(x=>x.id===id);if(!p)return;
+  p.marks=$('#mk_m').value===''?null:Number($('#mk_m').value);
+  p.comment=$('#mk_c').value.trim();p.status=$('#mk_s').value;
+  if(V.f.mk)p.corrected=V.f.mk;
+  if(p.status==='marked')pushNotif('Paper Marked ⭐','"'+p.title+'" has been marked.'+(p.marks!=null?' Marks: '+p.marks+'.':''),null,p.studentId);
+  if(p.status==='resubmit')pushNotif('Resubmission Requested 🔄','Please resubmit "'+p.title+'".'+(p.comment?' Note: '+p.comment:''),null,p.studentId);
+  log('Paper marked: '+p.studentId+' – '+p.title);save();V.f={};closeModal();render();toast('Marking saved','ok');
+}
+function delPaper(id){if(!confirm('Delete this submission?'))return;DB.papers=DB.papers.filter(p=>p.id!==id);save();render();toast('Deleted','err')}
+</script><script>
+/* --- notifications (admin) --- */
+function vANotifs(){
+  return '<h2 style="color:var(--navy)">🔔 Notifications</h2><div class="line"></div>'
+  +'<div class="card" style="margin-bottom:16px"><h3>📣 Send Announcement</h3>'
+  +'<label>Title *</label><input id="nt_t" placeholder="e.g. New recording uploaded">'
+  +'<label>Message *</label><textarea id="nt_m" rows="3" placeholder="Write your announcement..."></textarea>'
+  +'<label>Audience</label><div style="display:flex;gap:12px;flex-wrap:wrap;margin:6px 0">'
+  +'<label style="font-weight:500;display:flex;gap:5px;align-items:center;margin:0"><input type="checkbox" id="nt_all" style="width:auto" checked onchange="if(this.checked)[\'online\',\'physical\'].forEach(x=>document.getElementById(\'nt_\'+x).checked=false)"> All Students</label>'
+  +'<label style="font-weight:500;display:flex;gap:5px;align-items:center;margin:0"><input type="checkbox" id="nt_online" style="width:auto" onchange="document.getElementById(\'nt_all\').checked=false"> Online</label>'
+  +'<label style="font-weight:500;display:flex;gap:5px;align-items:center;margin:0"><input type="checkbox" id="nt_physical" style="width:auto" onchange="document.getElementById(\'nt_all\').checked=false"> Physical</label>'
+  +YEARS.map(y=>'<label style="font-weight:500;display:flex;gap:5px;align-items:center;margin:0"><input type="checkbox" id="nt_y'+y+'" style="width:auto" onchange="document.getElementById(\'nt_all\').checked=false"> A/L '+y+'</label>').join('')+'</div>'
+  +'<label>Specific Student IDs (optional, comma separated)</label><input id="nt_ids" placeholder="e.g. BS-2027-0001, BS-2028-0003">'
+  +'<button class="btn block" onclick="sendNotif()">📤 Send Notification</button></div>'
+  +'<h3 style="color:var(--navy);margin-bottom:8px">📨 History ('+DB.notifs.length+')</h3>'
+  +DB.notifs.slice(0,30).map(n=>'<div class="notif"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="color:var(--navy)">'+esc(n.title)+'</b><span><small>'+esc(n.date)+'</small> <button class="btn sm bad" onclick="delNotif(\''+n.id+'\')">✕</button></span></div><div style="font-size:13px;color:var(--muted);margin-top:4px">'+esc(n.msg)+'</div><small>Audience: '+(n.sid?esc(n.sid):(n.aud.all?'All':[(n.aud.online?'Online':''),(n.aud.physical?'Physical':''),(n.aud.years||[]).map(y=>'A/L '+y).join(' '),].filter(Boolean).join(', ')||'Selected'))+'</small></div>').join('');
+}
+function sendNotif(){
+  const t=$('#nt_t').value.trim(),m=$('#nt_m').value.trim();
+  if(!t||!m)return toast('Enter title and message','err');
+  const aud={all:$('#nt_all').checked?1:0,online:$('#nt_online').checked?1:0,physical:$('#nt_physical').checked?1:0,
+    years:YEARS.filter(y=>$('#nt_y'+y).checked),ids:$('#nt_ids').value.split(',').map(x=>x.trim()).filter(Boolean)};
+  if(!aud.all&&!aud.online&&!aud.physical&&!aud.years.length&&!aud.ids.length)return toast('Select at least one audience','err');
+  pushNotif(t,m,aud);log('Notification sent: '+t);save();render();toast('Notification sent!','ok');
+}
+function delNotif(id){DB.notifs=DB.notifs.filter(n=>n.id!==id);save();render();toast('Deleted','err')}
+
+/* --- settings --- */
+function vASettings(){
+  const st=DB.settings;
+  return '<h2 style="color:var(--navy)">⚙️ Website Settings</h2><div class="line"></div>'
+  +'<div class="card" style="margin-bottom:16px"><h3>💳 Payment Details (shown to students)</h3>'
+  +'<label>Bank / Payment Info</label><textarea id="st_bank" rows="4">'+esc(st.bank)+'</textarea>'
+  +'<label>Payment Instructions</label><textarea id="st_inst" rows="4">'+esc(st.instructions)+'</textarea>'
+  +'<div class="grid" style="grid-template-columns:1fr 1fr"><div><label>WhatsApp</label><input id="st_wa" value="'+esc(st.whatsapp)+'"></div><div><label>Email</label><input id="st_em" value="'+esc(st.email)+'"></div></div>'
+  +'<button class="btn block" onclick="saveSettings()">💾 Save Settings</button></div>'
+  +'<div class="card" style="margin-bottom:16px"><h3>💾 Backup & Data (important!)</h3><p style="font-size:13px;color:var(--muted)">Data is stored in this browser. Export regularly and import on your other devices to keep them in sync.</p>'
+  +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn ok sm" onclick="exportDB()">⬇ Export Backup (JSON)</button>'
+  +'<label class="btn sm" style="cursor:pointer">⬆ Import Backup<input type="file" accept=".json,application/json" style="display:none" onchange="importDB(this)"></label></div></div>'
+  +'<div class="card"><h3 style="color:var(--bad)">⚠️ Danger Zone</h3><p style="font-size:13px;color:var(--muted)">Delete ALL data (students, payments, content) and restore factory settings.</p><button class="btn bad block" onclick="resetAll()">🗑 Reset Entire System</button></div>';
+}
+function saveSettings(){DB.settings.bank=$('#st_bank').value;DB.settings.instructions=$('#st_inst').value;DB.settings.whatsapp=$('#st_wa').value.trim();DB.settings.email=$('#st_em').value.trim();log('Settings updated');save();toast('Settings saved','ok')}
+function exportDB(){
+  const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='bs_lms_backup_'+today()+'.json';a.click();
+  toast('Backup downloaded','ok');
+}
+function importDB(inp){
+  const f=inp.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.admin||!d.students)throw new Error('bad file');if(!confirm('Replace ALL current data with this backup?'))return;DB=d;save();render();toast('Backup imported!','ok')}catch(e){toast('Invalid backup file','err')}};
+  r.readAsText(f);
+}
+function resetAll(){if(!confirm('This deletes EVERYTHING permanently. Are you sure?'))return;if(!confirm('Really sure? Students, payments and content will be lost!'))return;localStorage.removeItem(DB_KEY);localStorage.removeItem(SES_KEY);location.reload()}
+
+/* --- admin profile --- */
+function vAProfile(){
+  const a=DB.admin;
+  return '<h2 style="color:var(--navy)">👤 Admin Profile</h2><div class="line"></div>'
+  +'<div class="card" style="max-width:480px"><h3>🛡️ '+esc(a.name)+'</h3><small>Username: <span class="kbd">'+esc(a.username)+'</span></small>'
+  +'<label>Display Name</label><input id="ap_name" value="'+esc(a.name)+'"><label>Email</label><input id="ap_em" value="'+esc(a.email||'')+'"><label>Phone</label><input id="ap_ph" value="'+esc(a.phone||'')+'">'
+  +'<button class="btn block" onclick="saveAdminProfile()">💾 Save</button></div>'
+  +'<div class="card" style="max-width:480px;margin-top:14px"><h3>🔑 Change Password</h3><label>Current Password</label><input id="ap_old" type="password"><label>New Password (min 8)</label><input id="ap_new" type="password"><label>Confirm</label><input id="ap_new2" type="password"><button class="btn block" onclick="changeAdminPass()">Update Password</button></div>';
+}
+function saveAdminProfile(){DB.admin.name=$('#ap_name').value.trim()||DB.admin.name;DB.admin.email=$('#ap_em').value.trim();DB.admin.phone=$('#ap_ph').value.trim();save();toast('Profile saved','ok');renderTopbar()}
+async function changeAdminPass(){
+  if(await hash($('#ap_old').value)!==DB.admin.pass)return toast('Current password incorrect','err');
+  const p=$('#ap_new').value;
+  if(p.length<8)return toast('Min 8 characters','err');
+  if(p!==$('#ap_new2').value)return toast('Passwords do not match','err');
+  DB.admin.pass=await hash(p);save();toast('Password changed!','ok');render();
+}
+
+/* ---------- BOOT ---------- */
+(async function(){
+  load();
+  if(!DB||!DB.admin||!DB.packs||!DB.classes)await seed();
+  loadSes();
+  if(SES&&SES.role==='student'&&!DB.students.find(s=>s.id===SES.id)){SES=null;saveSes()}
+  if(SES&&SES.role==='admin')V.view='aDash';
+  render();
+})();
+</script>
+</body>
+</html>
